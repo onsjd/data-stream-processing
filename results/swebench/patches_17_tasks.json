@@ -1,0 +1,614 @@
+{
+ "requests": 121,
+ "tasks": [
+  "scikit-learn__scikit-learn-14710",
+  "psf__requests-2931",
+  "django__django-16819",
+  "sphinx-doc__sphinx-7757",
+  "matplotlib__matplotlib-24570",
+  "astropy__astropy-7606",
+  "sphinx-doc__sphinx-8593",
+  "astropy__astropy-13977",
+  "matplotlib__matplotlib-24627",
+  "pydata__xarray-4695",
+  "django__django-16032",
+  "django__django-11299",
+  "django__django-7530",
+  "django__django-15315",
+  "sphinx-doc__sphinx-8035",
+  "sphinx-doc__sphinx-8595",
+  "pydata__xarray-7393",
+  "django__django-13109",
+  "sympy__sympy-15345",
+  "matplotlib__matplotlib-26113",
+  "sphinx-doc__sphinx-10673",
+  "django__django-14631",
+  "django__django-14376",
+  "django__django-14672",
+  "django__django-14351",
+  "django__django-15037",
+  "django__django-13569",
+  "django__django-13794",
+  "sympy__sympy-13877",
+  "sympy__sympy-13852",
+  "pydata__xarray-7233",
+  "sphinx-doc__sphinx-8056",
+  "sympy__sympy-20801",
+  "django__django-14315",
+  "django__django-11790",
+  "astropy__astropy-14995",
+  "sympy__sympy-15599",
+  "pallets__flask-5014",
+  "sphinx-doc__sphinx-8721",
+  "django__django-11885",
+  "django__django-11163",
+  "scikit-learn__scikit-learn-13328",
+  "django__django-13297",
+  "scikit-learn__scikit-learn-26323",
+  "pydata__xarray-3151",
+  "django__django-11551",
+  "matplotlib__matplotlib-24149",
+  "django__django-16454",
+  "django__django-11433",
+  "django__django-11333",
+  "matplotlib__matplotlib-25287",
+  "sympy__sympy-21847",
+  "django__django-16145",
+  "django__django-13195",
+  "sphinx-doc__sphinx-9281",
+  "django__django-13112",
+  "django__django-17087",
+  "django__django-13837",
+  "django__django-10914",
+  "pydata__xarray-6721"
+ ],
+ "bank": [
+  [
+   "scikit-learn__scikit-learn-14710",
+   "When internal routines or scorers expect target labels in their original user-facing format (such as strings) but the estimator uses an encoded internal representation (such as integers), ensure that internal target arrays are mapped back to their original representations using the estimator's mapping attributes (e.g., `classes_`) before passing them to validation or scoring functions."
+  ],
+  [
+   "psf__requests-2931",
+   "When handling data types that have diverged or evolved across versions, explicitly check and preserve raw byte inputs before applying string conversions or normalizations."
+  ],
+  [
+   "django__django-16819",
+   "Ensure that proposed optimizations actually include valid source edits that implement the desired reduction logic before submitting a patch."
+  ],
+  [
+   "sphinx-doc__sphinx-7757",
+   "Ensure that patches actually include valid source code modifications rather than empty changes to successfully resolve reported issues."
+  ],
+  [
+   "matplotlib__matplotlib-24570",
+   "When an alignment parameter maps incorrectly to underlying layout logic, explicitly remap or invert the expected alignment values at the API boundary before passing them to internal helper functions."
+  ],
+  [
+   "astropy__astropy-7606",
+   "Explicitly handle `None` inputs in equality comparison methods (`__eq__`) to prevent unexpected type errors when comparing objects to `None`."
+  ],
+  [
+   "sphinx-doc__sphinx-8593",
+   "When filtering members based on default visibility rules, ensure that custom metadata overrides (such as explicit public directives in documentation comments) are evaluated for all candidate types, including module-level variables."
+  ],
+  [
+   "astropy__astropy-13977",
+   "When implementing custom array ufunc handlers or operator dispatch mechanisms, catch conversion or compatibility exceptions (such as ValueError and TypeError) during input preprocessing and return `NotImplemented`. This allows Python's dispatch system to gracefully fall back to reflected operations on other operands rather than abruptly raising an exception."
+  ],
+  [
+   "matplotlib__matplotlib-24627",
+   "When a container object is cleared or reset, ensure that all child elements or contained components have their parent reference attributes explicitly unset to prevent dangling pointers."
+  ],
+  [
+   "pydata__xarray-4695",
+   "Ensure that keyword arguments or specific parameter names like 'method' used internally do not conflict with valid user-defined entity names such as dimension labels, by properly separating internal options from user data identifiers."
+  ],
+  [
+   "django__django-16032",
+   "Ensure internal API attribute names match precisely when interfacing with external or framework-specific classes to prevent state-checking logic from failing."
+  ],
+  [
+   "django__django-11299",
+   "Clear state caches such as table and alias maps on query compilers after building clauses for standalone constructs like constraints to prevent lingering references from incorrectly fully qualifying identifiers in subsequent SQL generation."
+  ],
+  [
+   "django__django-7530",
+   "When validating items or permissions across grouped iterables, ensure that dependent attributes are derived from the specific item's context (e.g., the model's own metadata) rather than the outer iteration variable to prevent invalid cross-domain combinations."
+  ],
+  [
+   "django__django-15315",
+   "Ensure that the `__hash__` implementation of an object remains strictly immutable throughout its lifecycle, especially if instances are used as dictionary keys before their internal state or attachments change."
+  ],
+  [
+   "sphinx-doc__sphinx-8035",
+   "Align option parsers and validation handlers across related feature flags (e.g., using existing robust handlers like `members_option` for secondary modifier flags like `private-members`) to achieve consistent and expected argument parsing behavior."
+  ],
+  [
+   "sphinx-doc__sphinx-8595",
+   "Distinguish between the absence of a configuration attribute (such as `None`) and its intentional empty state (such as an empty list `[]`) to prevent empty collections from being incorrectly treated as unset."
+  ],
+  [
+   "pydata__xarray-7393",
+   "When transforming data structures that construct new objects (such as indices), ensure that original data types (like dtypes) are preserved by deriving them directly from the newly created components rather than falling back to input variables that may cause unintended type promotion or casting."
+  ]
+ ],
+ "predictions": [
+  {
+   "condition": "No Memory",
+   "instance_id": "scikit-learn__scikit-learn-14710",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\n+++ b/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\n@@ -426,11 +426,15 @@\n \n         Scores are computed on validation data or on training data.\n         \"\"\"\n+        if hasattr(self, 'classes_'):\n+            y_small_train = self.classes_[y_small_train.astype(int)]\n         self.train_score_.append(\n             self.scorer_(self, X_binned_small_train, y_small_train)\n         )\n \n         if self._use_validation_data:\n+            if hasattr(self, 'classes_'):\n+                y_val = self.classes_[y_val.astype(int)]\n             self.validation_score_.append(\n                 self.scorer_(self, X_binned_val, y_val)\n             )\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "scikit-learn__scikit-learn-14710",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\n+++ b/sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py\n@@ -426,11 +426,15 @@\n \n         Scores are computed on validation data or on training data.\n         \"\"\"\n+        if hasattr(self, 'classes_'):\n+            y_small_train = self.classes_[y_small_train.astype(int)]\n         self.train_score_.append(\n             self.scorer_(self, X_binned_small_train, y_small_train)\n         )\n \n         if self._use_validation_data:\n+            if hasattr(self, 'classes_'):\n+                y_val = self.classes_[y_val.astype(int)]\n             self.validation_score_.append(\n                 self.scorer_(self, X_binned_val, y_val)\n             )\n",
+   "memory_source": null
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "psf__requests-2931",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -80,7 +80,9 @@\n         if parameters are supplied as a dict.\n         \"\"\"\n \n-        if isinstance(data, (str, bytes)):\n+        if isinstance(data, bytes):\n+            return data\n+        elif isinstance(data, str):\n             return to_native_string(data)\n         elif hasattr(data, 'read'):\n             return data\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "psf__requests-2931",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/requests/models.py\n+++ b/requests/models.py\n@@ -80,7 +80,9 @@\n         if parameters are supplied as a dict.\n         \"\"\"\n \n-        if isinstance(data, (str, bytes)):\n+        if isinstance(data, bytes):\n+            return data\n+        elif isinstance(data, str):\n             return to_native_string(data)\n         elif hasattr(data, 'read'):\n             return data\n",
+   "memory_source": "scikit-learn__scikit-learn-14710"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "django__django-16819",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "django__django-16819",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": "scikit-learn__scikit-learn-14710"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "sphinx-doc__sphinx-7757",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "sphinx-doc__sphinx-7757",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": "scikit-learn__scikit-learn-14710"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "matplotlib__matplotlib-24570",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -475,9 +475,10 @@\n             return 2 * pad, 2 * pad, pad, pad, []\n \n         hd_list = [(h, yd) for w, h, xd, yd in whd_list]\n+        align = {\"top\": \"bottom\", \"bottom\": \"top\"}.get(self.align, self.align)\n         height, ydescent, yoffsets = _get_aligned_offsets(hd_list,\n                                                           self.height,\n-                                                          self.align)\n+                                                          align)\n \n         pack_list = [w for w, h, xd, yd in whd_list]\n         width, xoffsets_ = _get_packed_offsets(pack_list, self.width,\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "matplotlib__matplotlib-24570",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/lib/matplotlib/offsetbox.py\n+++ b/lib/matplotlib/offsetbox.py\n@@ -475,9 +475,10 @@\n             return 2 * pad, 2 * pad, pad, pad, []\n \n         hd_list = [(h, yd) for w, h, xd, yd in whd_list]\n+        align = {\"top\": \"bottom\", \"bottom\": \"top\"}.get(self.align, self.align)\n         height, ydescent, yoffsets = _get_aligned_offsets(hd_list,\n                                                           self.height,\n-                                                          self.align)\n+                                                          align)\n \n         pack_list = [w for w, h, xd, yd in whd_list]\n         width, xoffsets_ = _get_packed_offsets(pack_list, self.width,\n",
+   "memory_source": "sphinx-doc__sphinx-7757"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "astropy__astropy-7606",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/astropy/units/core.py\n+++ b/astropy/units/core.py\n@@ -1710,7 +1710,10 @@\n         _unrecognized_operator\n \n     def __eq__(self, other):\n-        other = Unit(other, parse_strict='silent')\n+        try:\n+            other = Unit(other, parse_strict='silent')\n+        except TypeError:\n+            return False\n         return isinstance(other, UnrecognizedUnit) and self.name == other.name\n \n     def __ne__(self, other):\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "astropy__astropy-7606",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/astropy/units/core.py\n+++ b/astropy/units/core.py\n@@ -1710,6 +1710,8 @@\n         _unrecognized_operator\n \n     def __eq__(self, other):\n+        if other is None:\n+            return False\n         other = Unit(other, parse_strict='silent')\n         return isinstance(other, UnrecognizedUnit) and self.name == other.name\n \n",
+   "memory_source": "scikit-learn__scikit-learn-14710"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "sphinx-doc__sphinx-8593",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sphinx/ext/autodoc/__init__.py\n+++ b/sphinx/ext/autodoc/__init__.py\n@@ -1058,7 +1058,7 @@\n                     else:\n                         ret.append(ObjectMember(name, value, skipped=True))\n \n-                return False, ret\n+                return True, ret\n         else:\n             memberlist = self.options.members or []\n             ret = []\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "sphinx-doc__sphinx-8593",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sphinx/ext/autodoc/__init__.py\n+++ b/sphinx/ext/autodoc/__init__.py\n@@ -1049,7 +1049,15 @@\n             if not self.__all__:\n                 # for implicit module members, check __module__ to avoid\n                 # documenting imported objects\n-                return True, members\n+                ret = []\n+                for name, value in members:\n+                    if self.analyzer and name in self.analyzer.attr_docs:\n+                        docstring = self.analyzer.attr_docs[name]\n+                        if ':meta public:' in docstring:\n+                            ret.append(ObjectMember(name, value))\n+                            continue\n+                    ret.append(ObjectMember(name, value))\n+                return True, ret\n             else:\n                 ret = []\n                 for name, value in members:\n",
+   "memory_source": "sphinx-doc__sphinx-7757"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "astropy__astropy-13977",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -665,9 +665,12 @@\n \n         # Same for inputs, but here also convert if necessary.\n         arrays = []\n-        for input_, converter in zip(inputs, converters):\n-            input_ = getattr(input_, \"value\", input_)\n-            arrays.append(converter(input_) if converter else input_)\n+        try:\n+            for input_, converter in zip(inputs, converters):\n+                input_ = getattr(input_, \"value\", input_)\n+                arrays.append(converter(input_) if converter else input_)\n+        except (ValueError, TypeError):\n+            return NotImplemented\n \n         # Call our superclass's __array_ufunc__\n         result = super().__array_ufunc__(function, method, *arrays, **kwargs)\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "astropy__astropy-13977",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/astropy/units/quantity.py\n+++ b/astropy/units/quantity.py\n@@ -665,9 +665,12 @@\n \n         # Same for inputs, but here also convert if necessary.\n         arrays = []\n-        for input_, converter in zip(inputs, converters):\n-            input_ = getattr(input_, \"value\", input_)\n-            arrays.append(converter(input_) if converter else input_)\n+        try:\n+            for input_, converter in zip(inputs, converters):\n+                input_ = getattr(input_, \"value\", input_)\n+                arrays.append(converter(input_) if converter else input_)\n+        except (ValueError, TypeError):\n+            return NotImplemented\n \n         # Call our superclass's __array_ufunc__\n         result = super().__array_ufunc__(function, method, *arrays, **kwargs)\n",
+   "memory_source": "scikit-learn__scikit-learn-14710"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "matplotlib__matplotlib-24627",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/lib/matplotlib/axes/_base.py\n+++ b/lib/matplotlib/axes/_base.py\n@@ -1409,6 +1409,8 @@\n             self.__clear()\n         else:\n             self.clear()\n+        for artist in self.get_children():\n+            artist.axes = None\n \n     class ArtistList(MutableSequence):\n         \"\"\"\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -978,7 +978,10 @@\n             Set *keep_observers* to True if, for example,\n             a gui widget is tracking the Axes in the figure.\n         \"\"\"\n-        return self.clear(keep_observers=keep_observers)\n+        ret = self.clear(keep_observers=keep_observers)\n+        for artist in self.get_children():\n+            artist.figure = None\n+        return ret\n \n     # Note: the docstring below is modified with replace for the pyplot\n     # version of this function because the method name differs (plt.figlegend)\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "matplotlib__matplotlib-24627",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/lib/matplotlib/axes/_base.py\n+++ b/lib/matplotlib/axes/_base.py\n@@ -1409,6 +1409,8 @@\n             self.__clear()\n         else:\n             self.clear()\n+        for artist in self._children:\n+            artist.axes = None\n \n     class ArtistList(MutableSequence):\n         \"\"\"\n--- a/lib/matplotlib/figure.py\n+++ b/lib/matplotlib/figure.py\n@@ -978,7 +978,10 @@\n             Set *keep_observers* to True if, for example,\n             a gui widget is tracking the Axes in the figure.\n         \"\"\"\n-        return self.clear(keep_observers=keep_observers)\n+        ret = self.clear(keep_observers=keep_observers)\n+        for ax in self.axes:\n+            ax.figure = None\n+        return ret\n \n     # Note: the docstring below is modified with replace for the pyplot\n     # version of this function because the method name differs (plt.figlegend)\n",
+   "memory_source": "astropy__astropy-7606"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "pydata__xarray-4695",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "pydata__xarray-4695",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": "matplotlib__matplotlib-24627"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "django__django-16032",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/db/models/fields/related_lookups.py\n+++ b/django/db/models/fields/related_lookups.py\n@@ -90,7 +90,7 @@\n                         -1\n                     ]\n                     self.rhs = [target_field.get_prep_value(v) for v in self.rhs]\n-            elif not getattr(self.rhs, \"has_select_fields\", True) and not getattr(\n+            elif not self.rhs.query.has_select_fields and not getattr(\n                 self.lhs.field.target_field, \"primary_key\", False\n             ):\n                 self.rhs.clear_select_clause()\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "django__django-16032",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/db/models/fields/related_lookups.py\n+++ b/django/db/models/fields/related_lookups.py\n@@ -90,7 +90,7 @@\n                         -1\n                     ]\n                     self.rhs = [target_field.get_prep_value(v) for v in self.rhs]\n-            elif not getattr(self.rhs, \"has_select_fields\", True) and not getattr(\n+            elif not getattr(self.rhs, \"has_selected_fields\", True) and not getattr(\n                 self.lhs.field.target_field, \"primary_key\", False\n             ):\n                 self.rhs.clear_select_clause()\n",
+   "memory_source": "sphinx-doc__sphinx-7757"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "django__django-11299",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "django__django-11299",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/db/models/constraints.py\n+++ b/django/db/models/constraints.py\n@@ -37,6 +37,8 @@\n         where = query.build_where(self.check)\n         compiler = query.get_compiler(connection=schema_editor.connection)\n         sql, params = where.as_sql(compiler, schema_editor.connection)\n+        compiler.query.alias_map.clear()\n+        compiler.query.table_map.clear()\n         return sql % tuple(schema_editor.quote_value(p) for p in params)\n \n     def constraint_sql(self, model, schema_editor):\n",
+   "memory_source": "django__django-16032"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "django__django-7530",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/core/management/commands/makemigrations.py\n+++ b/django/core/management/commands/makemigrations.py\n@@ -106,6 +106,7 @@\n                     router.allow_migrate(connection.alias, app_label, model_name=model._meta.object_name)\n                     for app_label in consistency_check_labels\n                     for model in apps.get_models(app_label)\n+                    if model._meta.app_label == app_label\n             )):\n                 loader.check_consistent_history(connection)\n \n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "django__django-7530",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/core/management/commands/makemigrations.py\n+++ b/django/core/management/commands/makemigrations.py\n@@ -103,7 +103,7 @@\n             connection = connections[alias]\n             if (connection.settings_dict['ENGINE'] != 'django.db.backends.dummy' and any(\n                     # At least one model must be migrated to the database.\n-                    router.allow_migrate(connection.alias, app_label, model_name=model._meta.object_name)\n+                    router.allow_migrate(connection.alias, model._meta.app_label, model_name=model._meta.object_name)\n                     for app_label in consistency_check_labels\n                     for model in apps.get_models(app_label)\n             )):\n",
+   "memory_source": "django__django-11299"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "django__django-15315",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/db/models/fields/__init__.py\n+++ b/django/db/models/fields/__init__.py\n@@ -542,11 +542,7 @@\n         return NotImplemented\n \n     def __hash__(self):\n-        return hash((\n-            self.creation_counter,\n-            self.model._meta.app_label if hasattr(self, 'model') else None,\n-            self.model._meta.model_name if hasattr(self, 'model') else None,\n-        ))\n+        return hash(self.creation_counter)\n \n     def __deepcopy__(self, memodict):\n         # We don't have to deepcopy very much here, since most things are not\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "django__django-15315",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/django/db/models/fields/__init__.py\n+++ b/django/db/models/fields/__init__.py\n@@ -542,11 +542,7 @@\n         return NotImplemented\n \n     def __hash__(self):\n-        return hash((\n-            self.creation_counter,\n-            self.model._meta.app_label if hasattr(self, 'model') else None,\n-            self.model._meta.model_name if hasattr(self, 'model') else None,\n-        ))\n+        return hash(self.creation_counter)\n \n     def __deepcopy__(self, memodict):\n         # We don't have to deepcopy very much here, since most things are not\n",
+   "memory_source": "django__django-7530"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "sphinx-doc__sphinx-8035",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sphinx/ext/autodoc/__init__.py\n+++ b/sphinx/ext/autodoc/__init__.py\n@@ -240,7 +240,7 @@\n     #: true if the generated content may contain titles\n     titles_allowed = False\n \n-    option_spec = {'noindex': bool_option}  # type: Dict[str, Callable]\n+    option_spec = {'noindex': bool_option, 'private-members': members_option}  # type: Dict[str, Callable]\n \n     def get_attr(self, obj: Any, name: str, *defargs: Any) -> Any:\n         \"\"\"getattr() override for types such as Zope interfaces.\"\"\"\n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "sphinx-doc__sphinx-8035",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sphinx/ext/autodoc/__init__.py\n+++ b/sphinx/ext/autodoc/__init__.py\n@@ -240,7 +240,7 @@\n     #: true if the generated content may contain titles\n     titles_allowed = False\n \n-    option_spec = {'noindex': bool_option}  # type: Dict[str, Callable]\n+    option_spec = {'noindex': bool_option, 'private-members': members_option}  # type: Dict[str, Callable]\n \n     def get_attr(self, obj: Any, name: str, *defargs: Any) -> Any:\n         \"\"\"getattr() override for types such as Zope interfaces.\"\"\"\n",
+   "memory_source": "sphinx-doc__sphinx-8593"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "sphinx-doc__sphinx-8595",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sphinx/ext/autodoc/__init__.py\n+++ b/sphinx/ext/autodoc/__init__.py\n@@ -1074,7 +1074,7 @@\n     def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:\n         members = self.get_module_members()\n         if want_all:\n-            if not self.__all__:\n+            if self.__all__ is None:\n                 # for implicit module members, check __module__ to avoid\n                 # documenting imported objects\n                 return True, list(members.values())\n@@ -1099,7 +1099,7 @@\n \n     def sort_members(self, documenters: List[Tuple[\"Documenter\", bool]],\n                      order: str) -> List[Tuple[\"Documenter\", bool]]:\n-        if order == 'bysource' and self.__all__:\n+        if order == 'bysource' and self.__all__ is not None:\n             # Sort alphabetically first (for members not listed on the __all__)\n             documenters.sort(key=lambda e: e[0].name)\n \n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "sphinx-doc__sphinx-8595",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/sphinx/ext/autodoc/__init__.py\n+++ b/sphinx/ext/autodoc/__init__.py\n@@ -1074,7 +1074,7 @@\n     def get_object_members(self, want_all: bool) -> Tuple[bool, ObjectMembers]:\n         members = self.get_module_members()\n         if want_all:\n-            if not self.__all__:\n+            if self.__all__ is None:\n                 # for implicit module members, check __module__ to avoid\n                 # documenting imported objects\n                 return True, list(members.values())\n@@ -1099,7 +1099,7 @@\n \n     def sort_members(self, documenters: List[Tuple[\"Documenter\", bool]],\n                      order: str) -> List[Tuple[\"Documenter\", bool]]:\n-        if order == 'bysource' and self.__all__:\n+        if order == 'bysource' and self.__all__ is not None:\n             # Sort alphabetically first (for members not listed on the __all__)\n             documenters.sort(key=lambda e: e[0].name)\n \n",
+   "memory_source": "sphinx-doc__sphinx-8593"
+  },
+  {
+   "condition": "No Memory",
+   "instance_id": "pydata__xarray-7393",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/xarray/core/indexes.py\n+++ b/xarray/core/indexes.py\n@@ -711,7 +711,7 @@\n         labels = [x.ravel() for x in labels_mesh]\n \n         index = pd.MultiIndex(levels, labels, sortorder=0, names=variables.keys())\n-        level_coords_dtype = {k: var.dtype for k, var in variables.items()}\n+        level_coords_dtype = {k: level_indexes[i].dtype if hasattr(level_indexes[i], 'dtype') else var.dtype for i, (k, var) in enumerate(variables.items())}\n \n         return cls(index, dim, level_coords_dtype=level_coords_dtype)\n \n",
+   "memory_source": null
+  },
+  {
+   "condition": "ReasoningBank",
+   "instance_id": "pydata__xarray-7393",
+   "model_name_or_path": "gemini-3.5-flash-lite",
+   "model_patch": "--- a/xarray/core/indexes.py\n+++ b/xarray/core/indexes.py\n@@ -711,7 +711,7 @@\n         labels = [x.ravel() for x in labels_mesh]\n \n         index = pd.MultiIndex(levels, labels, sortorder=0, names=variables.keys())\n-        level_coords_dtype = {k: var.dtype for k, var in variables.items()}\n+        level_coords_dtype = {k: get_valid_numpy_dtype(lev) for k, lev in zip(variables.keys(), levels)}\n \n         return cls(index, dim, level_coords_dtype=level_coords_dtype)\n \n",
+   "memory_source": "pydata__xarray-4695"
+  }
+ ],
+ "done": [
+  "scikit-learn__scikit-learn-14710",
+  "psf__requests-2931",
+  "django__django-16819",
+  "sphinx-doc__sphinx-7757",
+  "matplotlib__matplotlib-24570",
+  "astropy__astropy-7606",
+  "sphinx-doc__sphinx-8593",
+  "astropy__astropy-13977",
+  "matplotlib__matplotlib-24627",
+  "pydata__xarray-4695",
+  "django__django-16032",
+  "django__django-11299",
+  "django__django-7530",
+  "django__django-15315",
+  "sphinx-doc__sphinx-8035",
+  "sphinx-doc__sphinx-8595",
+  "pydata__xarray-7393"
+ ],
+ "specs": {
+  "scikit-learn__scikit-learn-14710": [
+   [
+    "sklearn/ensemble/_hist_gradient_boosting/gradient_boosting.py",
+    [
+     "BaseHistGradientBoosting",
+     "HistGradientBoostingClassifier",
+     "_check_early_stopping_scorer"
+    ]
+   ]
+  ],
+  "psf__requests-2931": [
+   [
+    "requests/models.py",
+    [
+     "RequestEncodingMixin",
+     "PreparedRequest"
+    ]
+   ],
+   [
+    "requests/utils.py",
+    [
+     "to_native_string"
+    ]
+   ]
+  ],
+  "django__django-16819": [
+   [
+    "django/db/migrations/optimizer.py",
+    [
+     "MigrationOptimizer"
+    ]
+   ],
+   [
+    "django/db/migrations/operations/models.py",
+    [
+     "AddIndex",
+     "RemoveIndex"
+    ]
+   ]
+  ],
+  "sphinx-doc__sphinx-7757": [
+   [
+    "sphinx/domains/python.py",
+    [
+     "PyMethod",
+     "PyFunction",
+     "PySignature"
+    ]
+   ],
+   [
+    "sphinx/util/inspect.py",
+    [
+     "is_builtin_class_method",
+     "safe_getmembers",
+     "safe_getattr"
+    ]
+   ]
+  ],
+  "matplotlib__matplotlib-24570": [
+   [
+    "lib/matplotlib/offsetbox.py",
+    [
+     "HPacker",
+     "PackerBase"
+    ]
+   ]
+  ],
+  "astropy__astropy-7606": [
+   [
+    "astropy/units/core.py",
+    [
+     "__eq__",
+     "__call__"
+    ]
+   ]
+  ],
+  "sphinx-doc__sphinx-8593": [
+   [
+    "sphinx/ext/autodoc/__init__.py",
+    [
+     "DataDocumenter",
+     "ModuleDocumenter",
+     "ClassDocumenter"
+    ]
+   ]
+  ],
+  "astropy__astropy-13977": [
+   [
+    "astropy/units/quantity.py",
+    [
+     "__array_ufunc__"
+    ]
+   ]
+  ],
+  "matplotlib__matplotlib-24627": [
+   [
+    "lib/matplotlib/axes/_base.py",
+    [
+     "cla"
+    ]
+   ],
+   [
+    "lib/matplotlib/figure.py",
+    [
+     "clf"
+    ]
+   ]
+  ],
+  "pydata__xarray-4695": [
+   [
+    "xarray/core/indexing.py",
+    [
+     "_decompose_slice",
+     "remap_label_indexers",
+     "_decompose_vectorized_indexer"
+    ]
+   ],
+   [
+    "xarray/core/dataarray.py",
+    [
+     "DataArray"
+    ]
+   ]
+  ],
+  "django__django-16032": [
+   [
+    "django/db/models/fields/related_lookups.py",
+    [
+     "get_prep_lookup",
+     "get_prep_lookup",
+     "as_sql"
+    ]
+   ],
+   [
+    "django/db/models/sql/query.py",
+    [
+     "clear_select_clause"
+    ]
+   ]
+  ],
+  "django__django-11299": [
+   [
+    "django/db/models/constraints.py",
+    [
+     "CheckConstraint",
+     "constraint_sql"
+    ]
+   ],
+   [
+    "django/db/models/sql/where.py",
+    [
+     "WhereNode",
+     "as_sql"
+    ]
+   ]
+  ],
+  "django__django-7530": [
+   [
+    "django/core/management/commands/makemigrations.py",
+    [
+     "Command"
+    ]
+   ],
+   [
+    "django/db/migrations/executor.py",
+    [
+     "MigrationExecutor"
+    ]
+   ]
+  ],
+  "django__django-15315": [
+   [
+    "django/db/models/fields/__init__.py",
+    [
+     "Field",
+     "__hash__"
+    ]
+   ]
+  ],
+  "sphinx-doc__sphinx-8035": [
+   [
+    "sphinx/ext/autodoc/__init__.py",
+    [
+     "Documenter",
+     "Options"
+    ]
+   ]
+  ],
+  "sphinx-doc__sphinx-8595": [
+   [
+    "sphinx/ext/autodoc/__init__.py",
+    [
+     "ModuleDocumenter",
+     "get_object_members"
+    ]
+   ],
+   [
+    "sphinx/ext/autodoc/importer.py",
+    [
+     "get_module_members"
+    ]
+   ]
+  ],
+  "pydata__xarray-7393": [
+   [
+    "xarray/core/indexes.py",
+    [
+     "PandasMultiIndex",
+     "PandasIndex"
+    ]
+   ],
+   [
+    "xarray/core/dataset.py",
+    [
+     "stack"
+    ]
+   ]
+  ]
+ }
+}

@@ -1,0 +1,998 @@
+{
+ "requests": 264,
+ "trials": [
+  {
+   "bank": [
+    [
+     "pytest-dev__pytest-5262",
+     "When implementing custom file-like wrapper objects or stream adapters, ensure that attributes like `mode` accurately reflect the wrapper's actual behavior rather than blindly delegating to or inheriting from the underlying stream, preventing third-party libraries from misinterpreting stream capabilities."
+    ],
+    [
+     "pytest-dev__pytest-5631",
+     "When checking for membership against a set of unique singleton objects, use identity checks (`is`) combined with `any()` instead of value membership (`in`) to safely handle foreign objects like multi-element numpy arrays that raise truth value ambiguity errors."
+    ],
+    [
+     "pytest-dev__pytest-5787",
+     "When adding new attributes or rich data structures (such as exception chains) to reporting or data-transfer objects, ensure that both the serialization and deserialization routines explicitly handle the new components to prevent data loss across process boundaries."
+    ],
+    [
+     "pytest-dev__pytest-5809",
+     "When integrating with external third-party services that accept arbitrary console output or varied data formats, use a generic format or plain text type rather than assuming a specific syntax (like programming language lexers) to prevent parsing or validation errors on the service side."
+    ],
+    [
+     "pytest-dev__pytest-5840",
+     "Avoid applying `normcase()` to filesystem paths used for module imports on Windows, as lowercasing paths can cause module loading and `sys.path` mismatch errors."
+    ],
+    [
+     "pytest-dev__pytest-6197",
+     "Verify that collection logic changes do not inadvertently cause non-test package files like arbitrary `__init__.py` files to be collected and imported, as this causes regressions for environments with platform-specific or unimportable packages."
+    ],
+    [
+     "pytest-dev__pytest-6202",
+     "When encountering unexpected string transformations in formatting or reporting logic, trace the data flow through node reporting and modpath generation to identify and remove overly aggressive heuristics or legacy character replacements."
+    ],
+    [
+     "pytest-dev__pytest-7205",
+     "When formatting dynamic or user-supplied objects (such as fixture parameters) for terminal output or logging in debugging features, always use `saferepr` instead of implicit or direct string conversion to prevent unintended `BytesWarning` exceptions under strict runtime configurations."
+    ],
+    [
+     "pytest-dev__pytest-7236",
+     "When modifying test lifecycle hooks or integrating external test frameworks (like unittest), always check framework-specific flags such as skip attributes (`__unittest_skip__`) before applying conditional overrides that assume the test is executed."
+    ],
+    [
+     "pytest-dev__pytest-7324",
+     "When compiling custom expression languages or parsing user input into Python's Abstract Syntax Tree (AST), always map language-level keywords and built-in constants (such as True, False, and None) to their correct, version-appropriate AST node types rather than treating them as generic variable names, preventing CPython assertion failures on debug builds."
+    ],
+    [
+     "pytest-dev__pytest-7432",
+     "Avoid using 'elif' chains when orthogonal conditional checks can interfere with subsequent independent state modifications or reporting logic."
+    ],
+    [
+     "pytest-dev__pytest-7490",
+     "When core test metadata or configuration (such as markers) can be modified dynamically during test execution, ensure hooks processing test outcomes fall back to dynamically evaluating this state if it was not pre-calculated during setup phases."
+    ],
+    [
+     "pytest-dev__pytest-7521",
+     "When capturing raw file descriptor output, perform text encoding and decoding only after snapping the binary data to prevent unintended newline translations or transformations (such as converting '\\r' to '\\n') caused by intermediate text wrappers."
+    ],
+    [
+     "pytest-dev__pytest-7571",
+     "Avoid redundant duplicate calls to finalization methods in fixture teardown logic, as they indicate flawed copy-pasting rather than a valid state restoration mechanism."
+    ],
+    [
+     "pytest-dev__pytest-7982",
+     "When refactoring file system traversal logic, be careful not to inadvertently change default behavior regarding symlinks; ensure that changes to flags like `follow_symlinks` preserve backward compatibility unless explicitly intended."
+    ],
+    [
+     "pytest-dev__pytest-8399",
+     "Prepend an underscore to automatically generated or internal fixture names so they are treated as private and hidden from standard user-facing outputs like '--fixtures' unless verbose mode is enabled."
+    ],
+    [
+     "pytest-dev__pytest-10051",
+     "When maintaining state that is shared or exposed via references across multiple objects or methods, mutate collections in-place (e.g., using `clear()`) rather than reassigning them to new objects to preserve referential consistency."
+    ],
+    [
+     "pytest-dev__pytest-10081",
+     "When checking decorators or skip states on test items that can be defined at both the method and class levels, ensure the validation checks both the specific object (`self.obj`) and its parent container (`self.parent.obj`) to prevent missing higher-level scoping."
+    ],
+    [
+     "pytest-dev__pytest-10356",
+     "When inspecting metadata or attributes on class objects in Python that involve inheritance hierarchies, ensure traversal follows the Method Resolution Order (MRO) in reverse order to correctly accumulate and combine attributes from all base classes without losing data from multiple inheritance."
+    ]
+   ],
+   "predictions": [
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5262",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -426,6 +426,10 @@\n     errors = \"strict\"  # possibly needed by py3 code (issue555)\n \n     def __init__(self, buffer, encoding):\n+        try:\n+            self.mode = buffer.mode.replace(\"b\", \"\")\n+        except AttributeError:\n+            pass\n         self.buffer = buffer\n         self.encoding = encoding\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5262",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -426,6 +426,10 @@\n     errors = \"strict\"  # possibly needed by py3 code (issue555)\n \n     def __init__(self, buffer, encoding):\n+        try:\n+            self.mode = buffer.mode.replace(\"b\", \"\")\n+        except AttributeError:\n+            pass\n         self.buffer = buffer\n         self.encoding = encoding\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5631",
+     "model_patch": "--- a/src/_pytest/compat.py\n+++ b/src/_pytest/compat.py\n@@ -68,7 +68,12 @@\n     if any(mock_modules):\n         sentinels = [m.DEFAULT for m in mock_modules if m is not None]\n         return len(\n-            [p for p in patchings if not p.attribute_name and p.new in sentinels]\n+            [\n+                p\n+                for p in patchings\n+                if not p.attribute_name\n+                and any(p.new is s for s in sentinels)\n+            ]\n         )\n     return len(patchings)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5631",
+     "model_patch": "--- a/src/_pytest/compat.py\n+++ b/src/_pytest/compat.py\n@@ -68,7 +68,11 @@\n     if any(mock_modules):\n         sentinels = [m.DEFAULT for m in mock_modules if m is not None]\n         return len(\n-            [p for p in patchings if not p.attribute_name and p.new in sentinels]\n+            [\n+                p\n+                for p in patchings\n+                if not p.attribute_name and any(p.new is s for s in sentinels)\n+            ]\n         )\n     return len(patchings)\n \n",
+     "memory_source": "pytest-dev__pytest-5262"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5787",
+     "model_patch": "--- a/src/_pytest/reports.py\n+++ b/src/_pytest/reports.py\n@@ -164,6 +164,7 @@\n         def disassembled_report(rep):\n             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n             reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n+            chain = rep.longrepr.chain\n \n             new_entries = []\n             for entry in reprtraceback[\"reprentries\"]:\n@@ -178,10 +179,19 @@\n \n             reprtraceback[\"reprentries\"] = new_entries\n \n+            if chain:\n+                chain = [\n+                    (\n+                        cause,\n+                        _disassembled_exception_info(excinfo),\n+                    )\n+                    for cause, excinfo in chain\n+                ]\n             return {\n                 \"reprcrash\": reprcrash,\n                 \"reprtraceback\": reprtraceback,\n                 \"sections\": rep.longrepr.sections,\n+                \"chain\": chain,\n             }\n \n         d = self.__dict__.copy()\n@@ -211,14 +221,14 @@\n \n         Experimental method.\n         \"\"\"\n-        if reportdict[\"longrepr\"]:\n+        def _unserialize_exception_info(reportdict):\n             if (\n-                \"reprcrash\" in reportdict[\"longrepr\"]\n-                and \"reprtraceback\" in reportdict[\"longrepr\"]\n+                \"reprcrash\" in reportdict\n+                and \"reprtraceback\" in reportdict\n             ):\n-\n-                reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n-                reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n+                reprtraceback = reportdict[\"reprtraceback\"]\n+                reprcrash = reportdict[\"reprcrash\"]\n+                chain = reportdict.get(\"chain\")\n \n                 unserialized_entries = []\n                 reprentry = None\n@@ -250,14 +260,33 @@\n                     unserialized_entries.append(reprentry)\n                 reprtraceback[\"reprentries\"] = unserialized_entries\n \n+                if chain:\n+                    chain = [\n+                        (\n+                            cause,\n+                            _unserialize_exception_info(excinfo),\n+                        )\n+                        for cause, excinfo in chain\n+                    ]\n+\n                 exception_info = ReprExceptionInfo(\n                     reprtraceback=ReprTraceback(**reprtraceback),\n                     reprcrash=ReprFileLocation(**reprcrash),\n+                    chain=chain,\n                 )\n \n-                for section in reportdict[\"longrepr\"][\"sections\"]:\n+                for section in reportdict[\"sections\"]:\n                     exception_info.addsection(*section)\n-                reportdict[\"longrepr\"] = exception_info\n+                return exception_info\n+\n+        if reportdict[\"longrepr\"]:\n+            if (\n+                \"reprcrash\" in reportdict[\"longrepr\"]\n+                and \"reprtraceback\" in reportdict[\"longrepr\"]\n+            ):\n+                reportdict[\"longrepr\"] = _unserialize_exception_info(\n+                    reportdict[\"longrepr\"]\n+                )\n \n         return cls(**reportdict)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5787",
+     "model_patch": "--- a/src/_pytest/reports.py\n+++ b/src/_pytest/reports.py\n@@ -164,6 +164,10 @@\n         def disassembled_report(rep):\n             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n             reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n+            chain = [\n+                (casename, (casecrash.__dict__.copy(), casetraceback.__dict__.copy()))\n+                for casename, (casecrash, casetraceback) in (rep.longrepr.chain or [])\n+            ]\n \n             new_entries = []\n             for entry in reprtraceback[\"reprentries\"]:\n@@ -182,6 +186,7 @@\n                 \"reprcrash\": reprcrash,\n                 \"reprtraceback\": reprtraceback,\n                 \"sections\": rep.longrepr.sections,\n+                \"chain\": chain,\n             }\n \n         d = self.__dict__.copy()\n@@ -219,6 +224,7 @@\n \n                 reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n                 reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n+                chain = reportdict[\"longrepr\"].get(\"chain\")\n \n                 unserialized_entries = []\n                 reprentry = None\n@@ -250,9 +256,34 @@\n                     unserialized_entries.append(reprentry)\n                 reprtraceback[\"reprentries\"] = unserialized_entries\n \n+                unserialized_chain = []\n+                if chain:\n+                    for casename, (casecrash, casetraceback) in chain:\n+                        # Ensure reprentries within chained tracebacks are also deserialized if needed\n+                        casetraceback[\"reprentries\"] = [\n+                            ReprEntry(\n+                                lines=e[\"data\"][\"lines\"],\n+                                reprfuncargs=ReprFuncArgs(**e[\"data\"][\"reprfuncargs\"]) if e[\"data\"][\"reprfuncargs\"] else None,\n+                                reprlocals=ReprLocals(e[\"data\"][\"reprlocals\"][\"lines\"]) if e[\"data\"][\"reprlocals\"] else None,\n+                                filelocrepr=ReprFileLocation(**e[\"data\"][\"reprfileloc\"]) if e[\"data\"][\"reprfileloc\"] else None,\n+                                style=e[\"data\"][\"style\"],\n+                            ) if e[\"type\"] == \"ReprEntry\" else ReprEntryNative(e[\"data\"][\"lines\"])\n+                            for e in casetraceback[\"reprentries\"]\n+                        ]\n+                        unserialized_chain.append(\n+                            (\n+                                casename,\n+                                (\n+                                    ReprFileLocation(**casecrash),\n+                                    ReprTraceback(**casetraceback),\n+                                ),\n+                            )\n+                        )\n+\n                 exception_info = ReprExceptionInfo(\n                     reprtraceback=ReprTraceback(**reprtraceback),\n                     reprcrash=ReprFileLocation(**reprcrash),\n+                    chain=unserialized_chain,\n                 )\n \n                 for section in reportdict[\"longrepr\"][\"sections\"]:\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5809",
+     "model_patch": "--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -79,7 +79,7 @@\n \n     params = {\n         \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n+        \"lexer\": \"text\",\n         \"expiry\": \"1week\",\n     }\n     url = \"https://bpaste.net\"\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5809",
+     "model_patch": "--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -79,7 +79,7 @@\n \n     params = {\n         \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n+        \"lexer\": \"text\",\n         \"expiry\": \"1week\",\n     }\n     url = \"https://bpaste.net\"\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5840",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -343,4 +343,4 @@\n \n     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this\n     natively with ``resolve()``.\"\"\"\n-    return type(path)(normcase(str(path.realpath())))\n+    return type(path)(str(path.realpath()))\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5840",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -343,4 +343,4 @@\n \n     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this\n     natively with ``resolve()``.\"\"\"\n-    return type(path)(normcase(str(path.realpath())))\n+    return type(path)(path.realpath())\n",
+     "memory_source": "pytest-dev__pytest-5809"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-6197",
+     "model_patch": "--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -178,7 +178,7 @@\n     if ext == \".py\":\n         if not parent.session.isinitpath(path):\n             if not path_matches_patterns(\n-                path, parent.config.getini(\"python_files\") + [\"__init__.py\"]\n+                path, parent.config.getini(\"python_files\")\n             ):\n                 return\n         ihook = parent.session.gethookproxy(path)\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-6197",
+     "model_patch": "",
+     "memory_source": "pytest-dev__pytest-5840"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-6202",
+     "model_patch": "",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-6202",
+     "model_patch": "",
+     "memory_source": "pytest-dev__pytest-5809"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7205",
+     "model_patch": "--- a/src/_pytest/setuponly.py\n+++ b/src/_pytest/setuponly.py\n@@ -66,7 +66,7 @@\n             tw.write(\" (fixtures used: {})\".format(\", \".join(deps)))\n \n     if hasattr(fixturedef, \"cached_param\"):\n-        tw.write(\"[{}]\".format(fixturedef.cached_param))\n+        tw.write(\"[{}]\".format(saferepr(fixturedef.cached_param)))\n \n     tw.flush()\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7205",
+     "model_patch": "--- a/src/_pytest/setuponly.py\n+++ b/src/_pytest/setuponly.py\n@@ -66,7 +66,7 @@\n             tw.write(\" (fixtures used: {})\".format(\", \".join(deps)))\n \n     if hasattr(fixturedef, \"cached_param\"):\n-        tw.write(\"[{}]\".format(fixturedef.cached_param))\n+        tw.write(\"[{}]\".format(saferepr(fixturedef.cached_param)))\n \n     tw.flush()\n \n",
+     "memory_source": "pytest-dev__pytest-5262"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7236",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -220,7 +220,9 @@\n             # arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed\n-            if self.config.getoption(\"usepdb\"):\n+            if self.config.getoption(\"usepdb\") and not getattr(\n+                self.obj, \"__unittest_skip__\", False\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7236",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -220,7 +220,9 @@\n             # arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed\n-            if self.config.getoption(\"usepdb\"):\n+            if self.config.getoption(\"usepdb\") and not getattr(\n+                self.obj, \"__unittest_skip__\", False\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": "pytest-dev__pytest-6197"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7324",
+     "model_patch": "--- a/src/_pytest/mark/expression.py\n+++ b/src/_pytest/mark/expression.py\n@@ -161,6 +161,12 @@\n         return ret\n     ident = s.accept(TokenType.IDENT)\n     if ident:\n+        if ident.value == \"True\":\n+            return ast.Constant(True)\n+        elif ident.value == \"False\":\n+            return ast.Constant(False)\n+        elif ident.value == \"None\":\n+            return ast.Constant(None)\n         return ast.Name(ident.value, ast.Load())\n     s.reject((TokenType.NOT, TokenType.LPAREN, TokenType.IDENT))\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7324",
+     "model_patch": "--- a/src/_pytest/mark/expression.py\n+++ b/src/_pytest/mark/expression.py\n@@ -161,6 +161,12 @@\n         return ret\n     ident = s.accept(TokenType.IDENT)\n     if ident:\n+        if ident.value == \"True\":\n+            return ast.NameConstant(True)\n+        elif ident.value == \"False\":\n+            return ast.NameConstant(False)\n+        elif ident.value == \"None\":\n+            return ast.NameConstant(None)\n         return ast.Name(ident.value, ast.Load())\n     s.reject((TokenType.NOT, TokenType.LPAREN, TokenType.IDENT))\n \n",
+     "memory_source": "pytest-dev__pytest-6202"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7432",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -270,8 +270,6 @@\n         else:\n             rep.longrepr = \"Unexpected success\"\n         rep.outcome = \"failed\"\n-    elif item.config.option.runxfail:\n-        pass  # don't interfere\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n         rep.wasxfail = \"reason: \" + call.excinfo.value.msg\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7432",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -270,7 +270,7 @@\n         else:\n             rep.longrepr = \"Unexpected success\"\n         rep.outcome = \"failed\"\n-    elif item.config.option.runxfail:\n+    if item.config.option.runxfail:\n         pass  # don't interfere\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n",
+     "memory_source": "pytest-dev__pytest-6202"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7490",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -262,6 +262,8 @@\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if xfailed is None:\n+        item._store[xfailed_key] = xfailed = evaluate_xfail_marks(item)\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7490",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -262,6 +262,8 @@\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if xfailed is None:\n+        xfailed = evaluate_xfail_marks(item)\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+     "memory_source": "pytest-dev__pytest-6197"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7521",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -176,6 +176,11 @@\n \n class EncodedFile(io.TextIOWrapper):\n     __slots__ = ()\n+\n+    def __init__(self, buffer, *args, **kwargs):\n+        if \"newline\" not in kwargs:\n+            kwargs[\"newline\"] = \"\"\n+        super().__init__(buffer, *args, **kwargs)\n \n     @property\n     def name(self) -> str:\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7521",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -383,15 +383,16 @@\n             self.tmpfile = open(os.devnull)\n             self.syscapture = SysCapture(targetfd)\n         else:\n-            self.tmpfile = EncodedFile(\n+            self.tmpfile = TemporaryFile(buffering=0)\n+            if targetfd in patchsysdict:\n                 # TODO: Remove type ignore, fixed in next mypy release.\n-                TemporaryFile(buffering=0),  # type: ignore[arg-type]\n-                encoding=\"utf-8\",\n-                errors=\"replace\",\n-                write_through=True,\n-            )\n-            if targetfd in patchsysdict:\n-                self.syscapture = SysCapture(targetfd, self.tmpfile)\n+                enc_file = EncodedFile(\n+                    self.tmpfile,  # type: ignore[arg-type]\n+                    encoding=\"utf-8\",\n+                    errors=\"replace\",\n+                    write_through=True,\n+                )\n+                self.syscapture = SysCapture(targetfd, enc_file)\n             else:\n                 self.syscapture = NoCapture()\n \n@@ -476,12 +477,8 @@\n     EMPTY_BUFFER = \"\"  # type: ignore\n \n     def snap(self):\n-        self._assert_state(\"snap\", (\"started\", \"suspended\"))\n-        self.tmpfile.seek(0)\n-        res = self.tmpfile.read()\n-        self.tmpfile.seek(0)\n-        self.tmpfile.truncate()\n-        return res\n+        res = super().snap()\n+        return res.decode(\"utf-8\", \"replace\")\n \n     def writeorg(self, data):\n         \"\"\" write to original file descriptor. \"\"\"\n",
+     "memory_source": "pytest-dev__pytest-7490"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7571",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -471,8 +471,10 @@\n     * caplog.clear()         -> clear captured records and formatted log output string\n     \"\"\"\n     result = LogCaptureFixture(request.node)\n-    yield result\n-    result._finalize()\n+    try:\n+        yield result\n+    finally:\n+        result._finalize()\n \n \n def get_log_level_for_setting(config: Config, *setting_names: str) -> Optional[int]:\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7571",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -473,6 +473,7 @@\n     result = LogCaptureFixture(request.node)\n     yield result\n     result._finalize()\n+    result._finalize()\n \n \n def get_log_level_for_setting(config: Config, *setting_names: str) -> Optional[int]:\n",
+     "memory_source": "pytest-dev__pytest-7521"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7982",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -558,7 +558,7 @@\n     entries = sorted(os.scandir(path), key=lambda entry: entry.name)\n     yield from entries\n     for entry in entries:\n-        if entry.is_dir(follow_symlinks=False) and recurse(entry):\n+        if entry.is_dir() and recurse(entry):\n             yield from visit(entry.path, recurse)\n \n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7982",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -558,7 +558,7 @@\n     entries = sorted(os.scandir(path), key=lambda entry: entry.name)\n     yield from entries\n     for entry in entries:\n-        if entry.is_dir(follow_symlinks=False) and recurse(entry):\n+        if entry.is_dir() and recurse(entry):\n             yield from visit(entry.path, recurse)\n \n \n",
+     "memory_source": "pytest-dev__pytest-7521"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-8399",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -104,6 +104,7 @@\n             \"doClassCleanups\",\n             scope=\"class\",\n             pass_self=False,\n+            fixture_name=\"_unittest_setUpClass_fixture\",\n         )\n         if class_fixture:\n             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-8399",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -104,6 +104,7 @@\n             \"doClassCleanups\",\n             scope=\"class\",\n             pass_self=False,\n+            name=\"_unittest_setUpClass_fixture\",\n         )\n         if class_fixture:\n             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10051",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -441,6 +441,7 @@\n     def clear(self) -> None:\n         \"\"\"Reset the list of log records and the captured log text.\"\"\"\n         self.handler.reset()\n+        self._item.stash.get(caplog_records_key, {}).clear()\n \n     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\n         \"\"\"Set the level of a logger for the duration of a test.\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10051",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -440,7 +440,9 @@\n \n     def clear(self) -> None:\n         \"\"\"Reset the list of log records and the captured log text.\"\"\"\n-        self.handler.reset()\n+        self.handler.records.clear()\n+        self.handler.stream.seek(0)\n+        self.handler.stream.truncate(0)\n \n     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\n         \"\"\"Set the level of a logger for the duration of a test.\n",
+     "memory_source": "pytest-dev__pytest-7571"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10081",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,7 @@\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj) and not _is_skipped(self.parent.obj):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10081",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,7 @@\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj) and not _is_skipped(self.parent.obj):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": "pytest-dev__pytest-7236"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10356",
+     "model_patch": "--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -360,6 +360,12 @@\n     mark_list = getattr(obj, \"pytestmark\", [])\n     if not isinstance(mark_list, list):\n         mark_list = [mark_list]\n+    if isinstance(obj, type):\n+        for basecls in obj.__mro__:\n+            base_mark_list = getattr(basecls, \"pytestmark\", [])\n+            if not isinstance(base_mark_list, list):\n+                base_mark_list = [base_mark_list]\n+            mark_list.extend(base_mark_list)\n     return normalize_mark_list(mark_list)\n \n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10356",
+     "model_patch": "--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -357,7 +357,12 @@\n \n def get_unpacked_marks(obj: object) -> Iterable[Mark]:\n     \"\"\"Obtain the unpacked marks that are stored on an object.\"\"\"\n-    mark_list = getattr(obj, \"pytestmark\", [])\n+    mark_list = []\n+    if isinstance(obj, type):\n+        for basecls in reversed(obj.__mro__):\n+            mark_list.extend(getattr(basecls, \"pytestmark\", []))\n+    else:\n+        mark_list = getattr(obj, \"pytestmark\", [])\n     if not isinstance(mark_list, list):\n         mark_list = [mark_list]\n     return normalize_mark_list(mark_list)\n",
+     "memory_source": "pytest-dev__pytest-7982"
+    }
+   ],
+   "done": [
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-5631",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-5809",
+    "pytest-dev__pytest-5840",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7205",
+    "pytest-dev__pytest-7236",
+    "pytest-dev__pytest-7324",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-7490",
+    "pytest-dev__pytest-7521",
+    "pytest-dev__pytest-7571",
+    "pytest-dev__pytest-7982",
+    "pytest-dev__pytest-8399",
+    "pytest-dev__pytest-10051",
+    "pytest-dev__pytest-10081",
+    "pytest-dev__pytest-10356"
+   ]
+  },
+  {
+   "bank": [
+    [
+     "pytest-dev__pytest-5262",
+     "When wrapping underlying streams or buffers that change the expected input type (e.g., accepting strings and encoding them rather than accepting raw bytes), ensure that proxy attributes like `mode` accurately reflect the wrapper's behavior rather than blindly delegating to the underlying stream's attributes, preventing third-party library type mismatches."
+    ],
+    [
+     "pytest-dev__pytest-5631",
+     "When performing membership checks against collections containing objects that might override equality or return ambiguous truth values (such as numpy arrays), use explicit identity checks (``is``) combined with ``any()`` or ``all()`` rather than the ``in`` operator to avoid ``ValueError`` from truth value evaluations."
+    ],
+    [
+     "pytest-dev__pytest-5787",
+     "When serializing complex objects like test reports for remote execution or inter-process communication, ensure that all relevant nested attributes and context (such as exception chains in traceback representations) are explicitly included in both serialization and deserialization routines to maintain feature parity with local execution."
+    ],
+    [
+     "pytest-dev__pytest-5809",
+     "When submitting arbitrary console output or mixed-content logs to external services like pastebins, prefer using a generic text lexer instead of language-specific ones to avoid parsing failures and HTTP 400 errors caused by strict syntax validation."
+    ],
+    [
+     "pytest-dev__pytest-5840",
+     "Avoid using path normalization functions like `normcase` that alter the original case of filesystem paths on case-preserving operating systems, as it can cause import errors and module resolution failures."
+    ],
+    [
+     "pytest-dev__pytest-6197",
+     "Ensure that changes to file collection and import mechanisms in new releases are thoroughly tested against directory structures containing package initialization files to prevent unintended collection regressions."
+    ],
+    [
+     "pytest-dev__pytest-6202",
+     "When encountering code that strips or alters specific character sequences (such as replacing '.[.[' with '['), thoroughly investigate the historical context and original purpose of the transformation before removal, but verify if it is an outdated workaround for formatting limitations that are no longer applicable."
+    ],
+    [
+     "pytest-dev__pytest-7205",
+     "Always use `saferepr` instead of direct string formatting or implicit `str()` conversions when displaying arbitrary user data or fixture parameters in diagnostic output to prevent unexpected type errors or `BytesWarning`."
+    ],
+    [
+     "pytest-dev__pytest-7236",
+     "When modifying test lifecycle hooks like setup or teardown under specific flags like debuggers, always verify whether the test has been skipped to prevent unintended execution of cleanup routines on skipped tests."
+    ],
+    [
+     "pytest-dev__pytest-7324",
+     "When modernizing Python AST manipulation, replace deprecated or legacy node classes (such as `ast.NameConstant`) with their current counterparts (such as `ast.Constant`) to ensure compatibility with newer Python versions and prevent interpreter assertions in debug builds."
+    ],
+    [
+     "pytest-dev__pytest-7432",
+     "Ensure that feature flags like `--runxfail` do not inadvertently bypass core reporting or handling logic for orthogonal features like standard skips."
+    ],
+    [
+     "pytest-dev__pytest-7490",
+     "When handling test markers or configuration states that can be modified dynamically during test execution (e.g., via `request.node.add_marker`), ensure that evaluation logic falls back to computing these states lazily at report generation time rather than assuming they are strictly static."
+    ],
+    [
+     "pytest-dev__pytest-7521",
+     "When handling stream capture that requires preserving exact line endings like carriage returns, avoid text wrapper abstractions that implicitly perform universal newline translation; instead, capture binary data and perform explicit decoding at the boundary."
+    ],
+    [
+     "pytest-dev__pytest-7571",
+     "Avoid redundant duplicate calls to finalization methods as a workaround; instead, ensure cleanup logic runs exactly once and correctly handles state restoration."
+    ],
+    [
+     "pytest-dev__pytest-7982",
+     "When refactoring filesystem traversal or collection logic, ensure that modifying default parameters like `follow_symlinks` aligns with historical expectations and does not unintentionally introduce regressions in how symbolic links are handled."
+    ],
+    [
+     "pytest-dev__pytest-8399",
+     "When generating internal or framework-specific helper fixtures that should remain hidden from standard user-facing inspection commands like `--fixtures`, ensure their names follow the convention of starting with a leading underscore to mark them as private."
+    ],
+    [
+     "pytest-dev__pytest-10051",
+     "When caching or referencing mutable state objects like lists during initialization, ensure that operations which replace the underlying object entirely (rather than mutating it in-place) update all references or access the current state dynamically to prevent divergence."
+    ],
+    [
+     "pytest-dev__pytest-10081",
+     "When handling conditional logic that checks for skipped states in wrapper or test integration classes (such as integrating unittest with pytest), ensure that skip checks cover both the specific test object and the broader container/testcase instance level to prevent inconsistent execution of lifecycle methods like teardown."
+    ],
+    [
+     "pytest-dev__pytest-10356",
+     "When dealing with object metadata or attributes that can be inherited via multiple base classes (like class markers), ensure that attribute resolution traverses the entire Method Resolution Order (MRO) rather than relying on direct attribute access, so that contributions from all base classes are properly aggregated instead of being shadowed or overridden."
+    ]
+   ],
+   "predictions": [
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5262",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -424,6 +424,10 @@\n \n class EncodedFile(object):\n     errors = \"strict\"  # possibly needed by py3 code (issue555)\n+\n+    @property\n+    def mode(self):\n+        return self.buffer.mode.replace(\"b\", \"\")\n \n     def __init__(self, buffer, encoding):\n         self.buffer = buffer\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5262",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -424,6 +424,10 @@\n \n class EncodedFile(object):\n     errors = \"strict\"  # possibly needed by py3 code (issue555)\n+\n+    @property\n+    def mode(self):\n+        return self.buffer.mode.replace(\"b\", \"\")\n \n     def __init__(self, buffer, encoding):\n         self.buffer = buffer\n",
+     "memory_source": null
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5631",
+     "model_patch": "--- a/src/_pytest/compat.py\n+++ b/src/_pytest/compat.py\n@@ -68,7 +68,12 @@\n     if any(mock_modules):\n         sentinels = [m.DEFAULT for m in mock_modules if m is not None]\n         return len(\n-            [p for p in patchings if not p.attribute_name and p.new in sentinels]\n+            [\n+                p\n+                for p in patchings\n+                if not p.attribute_name\n+                and any(p.new is s for s in sentinels)\n+            ]\n         )\n     return len(patchings)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5631",
+     "model_patch": "--- a/src/_pytest/compat.py\n+++ b/src/_pytest/compat.py\n@@ -68,7 +68,12 @@\n     if any(mock_modules):\n         sentinels = [m.DEFAULT for m in mock_modules if m is not None]\n         return len(\n-            [p for p in patchings if not p.attribute_name and p.new in sentinels]\n+            [\n+                p\n+                for p in patchings\n+                if not p.attribute_name\n+                and any(p.new is sentinel for sentinel in sentinels)\n+            ]\n         )\n     return len(patchings)\n \n",
+     "memory_source": "pytest-dev__pytest-5262"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5787",
+     "model_patch": "--- a/src/_pytest/reports.py\n+++ b/src/_pytest/reports.py\n@@ -164,6 +164,11 @@\n         def disassembled_report(rep):\n             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n             reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n+            chain = (\n+                [(_[0], _[1].__dict__.copy()) for _ in rep.longrepr.chain]\n+                if rep.longrepr.chain\n+                else None\n+            )\n \n             new_entries = []\n             for entry in reprtraceback[\"reprentries\"]:\n@@ -182,6 +187,7 @@\n                 \"reprcrash\": reprcrash,\n                 \"reprtraceback\": reprtraceback,\n                 \"sections\": rep.longrepr.sections,\n+                \"chain\": chain,\n             }\n \n         d = self.__dict__.copy()\n@@ -250,9 +256,50 @@\n                     unserialized_entries.append(reprentry)\n                 reprtraceback[\"reprentries\"] = unserialized_entries\n \n+                chain = reportdict[\"longrepr\"].get(\"chain\")\n+                if chain:\n+                    unserialized_chain = []\n+                    for cause, group in chain:\n+                        reprtraceback_cause = group[\"reprtraceback\"]\n+                        reprentries_cause = []\n+                        for entry_data in reprtraceback_cause[\"reprentries\"]:\n+                            data = entry_data[\"data\"]\n+                            entry_type = entry_data[\"type\"]\n+                            if entry_type == \"ReprEntry\":\n+                                reprfuncargs = None\n+                                reprfileloc = None\n+                                reprlocals = None\n+                                if data[\"reprfuncargs\"]:\n+                                    reprfuncargs = ReprFuncArgs(**data[\"reprfuncargs\"])\n+                                if data[\"reprfileloc\"]:\n+                                    reprfileloc = ReprFileLocation(**data[\"reprfileloc\"])\n+                                if data[\"reprlocals\"]:\n+                                    reprlocals = ReprLocals(data[\"reprlocals\"][\"lines\"])\n+\n+                                reprentry = ReprEntry(\n+                                    lines=data[\"lines\"],\n+                                    reprfuncargs=reprfuncargs,\n+                                    reprlocals=reprlocals,\n+                                    filelocrepr=reprfileloc,\n+                                    style=data[\"style\"],\n+                                )\n+                            elif entry_type == \"ReprEntryNative\":\n+                                reprentry = ReprEntryNative(data[\"lines\"])\n+                            else:\n+                                _report_unserialization_failure(entry_type, cls, reportdict)\n+                            reprentries_cause.append(reprentry)\n+                        reprtraceback_cause[\"reprentries\"] = reprentries_cause\n+                        exception_info_cause = ReprExceptionInfo(\n+                            reprtraceback=ReprTraceback(**reprtraceback_cause),\n+                            reprcrash=ReprFileLocation(**group[\"reprcrash\"]),\n+                        )\n+                        unserialized_chain.append((cause, exception_info_cause))\n+                    chain = unserialized_chain\n+\n                 exception_info = ReprExceptionInfo(\n                     reprtraceback=ReprTraceback(**reprtraceback),\n                     reprcrash=ReprFileLocation(**reprcrash),\n+                    chain=chain,\n                 )\n \n                 for section in reportdict[\"longrepr\"][\"sections\"]:\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5787",
+     "model_patch": "--- a/src/_pytest/reports.py\n+++ b/src/_pytest/reports.py\n@@ -164,6 +164,7 @@\n         def disassembled_report(rep):\n             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n             reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n+            chain = rep.longrepr.chain\n \n             new_entries = []\n             for entry in reprtraceback[\"reprentries\"]:\n@@ -181,6 +182,7 @@\n             return {\n                 \"reprcrash\": reprcrash,\n                 \"reprtraceback\": reprtraceback,\n+                \"chain\": chain,\n                 \"sections\": rep.longrepr.sections,\n             }\n \n@@ -219,6 +221,7 @@\n \n                 reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n                 reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n+                chain = reportdict[\"longrepr\"].get(\"chain\")\n \n                 unserialized_entries = []\n                 reprentry = None\n@@ -253,6 +256,7 @@\n                 exception_info = ReprExceptionInfo(\n                     reprtraceback=ReprTraceback(**reprtraceback),\n                     reprcrash=ReprFileLocation(**reprcrash),\n+                    chain=chain,\n                 )\n \n                 for section in reportdict[\"longrepr\"][\"sections\"]:\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5809",
+     "model_patch": "--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -79,7 +79,7 @@\n \n     params = {\n         \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n+        \"lexer\": \"text\",\n         \"expiry\": \"1week\",\n     }\n     url = \"https://bpaste.net\"\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5809",
+     "model_patch": "--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -79,7 +79,7 @@\n \n     params = {\n         \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n+        \"lexer\": \"text\",\n         \"expiry\": \"1week\",\n     }\n     url = \"https://bpaste.net\"\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5840",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -343,4 +343,4 @@\n \n     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this\n     natively with ``resolve()``.\"\"\"\n-    return type(path)(normcase(str(path.realpath())))\n+    return type(path)(str(path.realpath()))\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5840",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -343,4 +343,4 @@\n \n     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this\n     natively with ``resolve()``.\"\"\"\n-    return type(path)(normcase(str(path.realpath())))\n+    return type(path)(str(path.realpath()))\n",
+     "memory_source": "pytest-dev__pytest-5809"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-6197",
+     "model_patch": "--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -653,6 +653,12 @@\n             if is_file:\n                 if path.basename == \"__init__.py\" and path.dirpath() == this_path:\n                     continue\n+                if path.basename == \"__init__.py\":\n+                    if not self.isinitpath(path):\n+                        if not path_matches_patterns(\n+                            path, self.config.getini(\"python_files\")\n+                        ):\n+                            continue\n \n             parts_ = parts(path.strpath)\n             if any(\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-6197",
+     "model_patch": "",
+     "memory_source": "pytest-dev__pytest-5840"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-6202",
+     "model_patch": "",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-6202",
+     "model_patch": "",
+     "memory_source": "pytest-dev__pytest-5809"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7205",
+     "model_patch": "--- a/src/_pytest/setuponly.py\n+++ b/src/_pytest/setuponly.py\n@@ -66,7 +66,7 @@\n             tw.write(\" (fixtures used: {})\".format(\", \".join(deps)))\n \n     if hasattr(fixturedef, \"cached_param\"):\n-        tw.write(\"[{}]\".format(fixturedef.cached_param))\n+        tw.write(\"[{}]\".format(saferepr(fixturedef.cached_param)))\n \n     tw.flush()\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7205",
+     "model_patch": "--- a/src/_pytest/setuponly.py\n+++ b/src/_pytest/setuponly.py\n@@ -66,7 +66,7 @@\n             tw.write(\" (fixtures used: {})\".format(\", \".join(deps)))\n \n     if hasattr(fixturedef, \"cached_param\"):\n-        tw.write(\"[{}]\".format(fixturedef.cached_param))\n+        tw.write(\"[{}]\".format(saferepr(fixturedef.cached_param)))\n \n     tw.flush()\n \n",
+     "memory_source": "pytest-dev__pytest-5262"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7236",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -220,7 +220,9 @@\n             # arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed\n-            if self.config.getoption(\"usepdb\"):\n+            if self.config.getoption(\"usepdb\") and not getattr(\n+                self.obj, \"__unittest_skip__\", False\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7236",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -220,7 +220,9 @@\n             # arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed\n-            if self.config.getoption(\"usepdb\"):\n+            if self.config.getoption(\"usepdb\") and not getattr(\n+                self.obj, \"__unittest_skip__\", False\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": "pytest-dev__pytest-6197"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7324",
+     "model_patch": "--- a/src/_pytest/mark/expression.py\n+++ b/src/_pytest/mark/expression.py\n@@ -161,6 +161,10 @@\n         return ret\n     ident = s.accept(TokenType.IDENT)\n     if ident:\n+        if ident.value in (\"True\", \"False\", \"None\"):\n+            return ast.NameConstant(\n+                {'True': True, 'False': False, 'None': None}[ident.value]\n+            )\n         return ast.Name(ident.value, ast.Load())\n     s.reject((TokenType.NOT, TokenType.LPAREN, TokenType.IDENT))\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7324",
+     "model_patch": "--- a/src/_pytest/mark/expression.py\n+++ b/src/_pytest/mark/expression.py\n@@ -129,7 +129,7 @@\n \n def expression(s: Scanner) -> ast.Expression:\n     if s.accept(TokenType.EOF):\n-        ret = ast.NameConstant(False)  # type: ast.expr\n+        ret = ast.Constant(False)  # type: ast.expr\n     else:\n         ret = expr(s)\n         s.accept(TokenType.EOF, reject=True)\n",
+     "memory_source": "pytest-dev__pytest-6202"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7432",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -270,8 +270,6 @@\n         else:\n             rep.longrepr = \"Unexpected success\"\n         rep.outcome = \"failed\"\n-    elif item.config.option.runxfail:\n-        pass  # don't interfere\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n         rep.wasxfail = \"reason: \" + call.excinfo.value.msg\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7432",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -270,8 +270,6 @@\n         else:\n             rep.longrepr = \"Unexpected success\"\n         rep.outcome = \"failed\"\n-    elif item.config.option.runxfail:\n-        pass  # don't interfere\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n         rep.wasxfail = \"reason: \" + call.excinfo.value.msg\n",
+     "memory_source": "pytest-dev__pytest-6202"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7490",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -262,6 +262,8 @@\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if xfailed is None:\n+        xfailed = evaluate_xfail_marks(item)\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7490",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -262,6 +262,8 @@\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if xfailed is None:\n+        item._store[xfailed_key] = xfailed = evaluate_xfail_marks(item)\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+     "memory_source": "pytest-dev__pytest-6197"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7521",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -389,6 +389,7 @@\n                 encoding=\"utf-8\",\n                 errors=\"replace\",\n                 write_through=True,\n+                newline=\"\",\n             )\n             if targetfd in patchsysdict:\n                 self.syscapture = SysCapture(targetfd, self.tmpfile)\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7521",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -476,12 +476,8 @@\n     EMPTY_BUFFER = \"\"  # type: ignore\n \n     def snap(self):\n-        self._assert_state(\"snap\", (\"started\", \"suspended\"))\n-        self.tmpfile.seek(0)\n-        res = self.tmpfile.read()\n-        self.tmpfile.seek(0)\n-        self.tmpfile.truncate()\n-        return res\n+        res = super().snap()\n+        return res.decode(\"utf-8\", \"replace\")\n \n     def writeorg(self, data):\n         \"\"\" write to original file descriptor. \"\"\"\n",
+     "memory_source": "pytest-dev__pytest-7490"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7571",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -471,8 +471,10 @@\n     * caplog.clear()         -> clear captured records and formatted log output string\n     \"\"\"\n     result = LogCaptureFixture(request.node)\n-    yield result\n-    result._finalize()\n+    try:\n+        yield result\n+    finally:\n+        result._finalize()\n \n \n def get_log_level_for_setting(config: Config, *setting_names: str) -> Optional[int]:\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7571",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -473,6 +473,7 @@\n     result = LogCaptureFixture(request.node)\n     yield result\n     result._finalize()\n+    result._finalize()\n \n \n def get_log_level_for_setting(config: Config, *setting_names: str) -> Optional[int]:\n",
+     "memory_source": "pytest-dev__pytest-7521"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7982",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -558,7 +558,7 @@\n     entries = sorted(os.scandir(path), key=lambda entry: entry.name)\n     yield from entries\n     for entry in entries:\n-        if entry.is_dir(follow_symlinks=False) and recurse(entry):\n+        if entry.is_dir() and recurse(entry):\n             yield from visit(entry.path, recurse)\n \n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7982",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -558,7 +558,7 @@\n     entries = sorted(os.scandir(path), key=lambda entry: entry.name)\n     yield from entries\n     for entry in entries:\n-        if entry.is_dir(follow_symlinks=False) and recurse(entry):\n+        if entry.is_dir() and recurse(entry):\n             yield from visit(entry.path, recurse)\n \n \n",
+     "memory_source": "pytest-dev__pytest-7521"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-8399",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -104,6 +104,7 @@\n             \"doClassCleanups\",\n             scope=\"class\",\n             pass_self=False,\n+            fixture_name=\"_unittest_setUpClass_fixture\",\n         )\n         if class_fixture:\n             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-8399",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -104,6 +104,7 @@\n             \"doClassCleanups\",\n             scope=\"class\",\n             pass_self=False,\n+            name=\"_unittest_setUpClass_fixture\",\n         )\n         if class_fixture:\n             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10051",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -441,6 +441,8 @@\n     def clear(self) -> None:\n         \"\"\"Reset the list of log records and the captured log text.\"\"\"\n         self.handler.reset()\n+        for records in self._item.stash.get(caplog_records_key, {}).values():\n+            records.clear()\n \n     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\n         \"\"\"Set the level of a logger for the duration of a test.\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10051",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -396,7 +396,7 @@\n \n         .. versionadded:: 3.4\n         \"\"\"\n-        return self._item.stash[caplog_records_key].get(when, [])\n+        return self._item.stash.setdefault(caplog_records_key, {}).setdefault(when, self.records)\n \n     @property\n     def text(self) -> str:\n",
+     "memory_source": "pytest-dev__pytest-7571"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10081",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,7 @@\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj) and not _is_skipped(self.parent.obj):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10081",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,11 @@\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if (\n+                self.config.getoption(\"usepdb\")\n+                and not _is_skipped(self.obj)\n+                and not _is_skipped(self._testcase)\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": "pytest-dev__pytest-7236"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10356",
+     "model_patch": "--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -360,6 +360,14 @@\n     mark_list = getattr(obj, \"pytestmark\", [])\n     if not isinstance(mark_list, list):\n         mark_list = [mark_list]\n+    if isinstance(obj, type):\n+        for basecls in obj.__mro__:\n+            if basecls is obj:\n+                continue\n+            base_mark_list = getattr(basecls, \"pytestmark\", [])\n+            if not isinstance(base_mark_list, list):\n+                base_mark_list = [base_mark_list]\n+            mark_list.extend(base_mark_list)\n     return normalize_mark_list(mark_list)\n \n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10356",
+     "model_patch": "--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -357,9 +357,12 @@\n \n def get_unpacked_marks(obj: object) -> Iterable[Mark]:\n     \"\"\"Obtain the unpacked marks that are stored on an object.\"\"\"\n-    mark_list = getattr(obj, \"pytestmark\", [])\n-    if not isinstance(mark_list, list):\n-        mark_list = [mark_list]\n+    mark_list = []\n+    for basecls in getattr(obj, \"__mro__\", [obj]):\n+        base_marks = getattr(basecls, \"pytestmark\", [])\n+        if not isinstance(base_marks, list):\n+            base_marks = [base_marks]\n+        mark_list.extend(base_marks)\n     return normalize_mark_list(mark_list)\n \n \n",
+     "memory_source": "pytest-dev__pytest-7982"
+    }
+   ],
+   "done": [
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-5631",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-5809",
+    "pytest-dev__pytest-5840",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7205",
+    "pytest-dev__pytest-7236",
+    "pytest-dev__pytest-7324",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-7490",
+    "pytest-dev__pytest-7521",
+    "pytest-dev__pytest-7571",
+    "pytest-dev__pytest-7982",
+    "pytest-dev__pytest-8399",
+    "pytest-dev__pytest-10051",
+    "pytest-dev__pytest-10081",
+    "pytest-dev__pytest-10356"
+   ]
+  },
+  {
+   "bank": [
+    [
+     "pytest-dev__pytest-5262",
+     "When wrapping standard file-like streams to change their interface (such as enforcing text-mode input instead of binary), ensure that metadata attributes like `mode` accurately reflect the wrapper's behavior rather than blindly delegating to the underlying stream, preventing third-party libraries from making incorrect assumptions about accepted data types."
+    ],
+    [
+     "pytest-dev__pytest-5631",
+     "When checking if an arbitrary user-supplied object (such as a mock's new value) belongs to a collection of sentinels, avoid using the `in` operator because objects like numpy arrays can override operators and raise a ValueError on truth value evaluation; instead, use an explicit identity check wrapped in `any()`."
+    ],
+    [
+     "pytest-dev__pytest-5787",
+     "When adding features that involve distributed execution or remote reporting (such as pytest-xdist), ensure that all newly introduced attributes on rich objects (like custom traceback or exception representation structures) are fully accounted for and recursively serialized/deserialized in report conversion methods."
+    ],
+    [
+     "pytest-dev__pytest-5809",
+     "When integrating with external third-party services that parse submitted content, use generic or plain-text format specifiers instead of strict language-specific parsers to prevent rejection of unstructured or mixed output data."
+    ],
+    [
+     "pytest-dev__pytest-5840",
+     "Avoid applying aggressive normalizations like lowercase transformations via normcase to filesystem paths, as preserving exact case sensitivity is crucial for preventing import and module resolution failures on case-insensitive operating systems."
+    ],
+    [
+     "pytest-dev__pytest-6197",
+     "Ensure that built-in assumptions or hardcoded additions (such as implicitly including specific filenames like `__init__.py`) respect configured pattern matching rules to prevent unintended regressions in file collection."
+    ],
+    [
+     "pytest-dev__pytest-6202",
+     "When investigating formatting or string replacement bugs in test node paths, carefully verify the original historical purpose of helper string transformations (like premature substring replacements) before removing them, as they may cause unintended side effects on parametrized test identifiers."
+    ],
+    [
+     "pytest-dev__pytest-7205",
+     "When formatting internal objects or parameters for display or logging in pytest, always use `saferepr` instead of implicit or explicit `str()` calls to prevent unexpected errors like `BytesWarning` when dealing with bytes-like data types."
+    ],
+    [
+     "pytest-dev__pytest-7236",
+     "When modifying test lifecycle hooks or integrating external testing frameworks like unittest, explicitly check for framework-specific skip indicators (such as `__unittest_skip__`) before altering behavior like teardown execution under debugging flags."
+    ],
+    [
+     "pytest-dev__pytest-7324",
+     "When generating AST nodes from custom expression parsers, ensure that language keywords and built-in constants (like True, False, and None) are mapped to their specific AST representations rather than generic identifier nodes, preventing low-level compiler assertions in debug builds."
+    ],
+    [
+     "pytest-dev__pytest-7432",
+     "Ensure that feature-specific flags like `--runxfail` do not prematurely bypass core reporting and location-adjustment logic for unrelated test outcomes such as skips."
+    ],
+    [
+     "pytest-dev__pytest-7490",
+     "When dealing with features that rely on state evaluated at specific lifecycle hooks (such as setup), ensure fallback evaluations exist during later hooks (such as report generation) to gracefully handle dynamically added configurations or markers."
+    ],
+    [
+     "pytest-dev__pytest-7521",
+     "When implementing file-like wrappers or capturing mechanisms for I/O streams in Python, explicitly configure newline handling (such as setting `newline=\"\"`) to prevent automatic translation of carriage returns, preserving the exact raw output expected by tests."
+    ],
+    [
+     "pytest-dev__pytest-7571",
+     "Always use a try...finally block around yield statements in pytest fixtures to guarantee that crucial teardown and state-restoration logic executes even if the test fails or raises an exception."
+    ],
+    [
+     "pytest-dev__pytest-7982",
+     "When refactoring file system traversal or collection logic, preserve historical default behaviors regarding symlinks unless explicitly required to change them, as altering these defaults can cause unexpected regressions."
+    ],
+    [
+     "pytest-dev__pytest-8399",
+     "When generating internal fixtures programmatically for compatibility features, explicitly specify the fixture name with a leading underscore if it should be treated as private and hidden by default in CLI outputs."
+    ],
+    [
+     "pytest-dev__pytest-10051",
+     "When fixing synchronization issues between mutable references, avoid introducing redundant conditional bypasses like `or True` or incorrect object scopes, and instead ensure that methods dynamically retrieve or reference the active underlying data structure rather than relying on stale copies."
+    ],
+    [
+     "pytest-dev__pytest-10081",
+     "When handling conditional logic related to test lifecycles like setup or teardown (especially in integrations with external frameworks like unittest), ensure that skip checks cover all levels of granularity\u2014such as both the test object and the test case instance\u2014to prevent skipped tests from executing lifecycle hooks unexpectedly."
+    ],
+    [
+     "pytest-dev__pytest-10356",
+     "When dealing with class-level attributes or metadata like markers in Python inheritance hierarchies, ensure traversal considers the entire Method Resolution Order (MRO) rather than inspecting only the leaf object, preventing attributes from being shadowed or lost due to multiple inheritance."
+    ]
+   ],
+   "predictions": [
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5262",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -446,6 +446,10 @@\n     def name(self):\n         \"\"\"Ensure that file.name is a string.\"\"\"\n         return repr(self.buffer)\n+\n+    @property\n+    def mode(self):\n+        return \"{}\".format(self.buffer.mode).replace(\"b\", \"\")\n \n     def __getattr__(self, name):\n         return getattr(object.__getattribute__(self, \"buffer\"), name)\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5262",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -446,6 +446,10 @@\n     def name(self):\n         \"\"\"Ensure that file.name is a string.\"\"\"\n         return repr(self.buffer)\n+\n+    @property\n+    def mode(self):\n+        return \"{}\".format(self.buffer.mode).replace(\"b\", \"\")\n \n     def __getattr__(self, name):\n         return getattr(object.__getattribute__(self, \"buffer\"), name)\n",
+     "memory_source": null
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5631",
+     "model_patch": "--- a/src/_pytest/compat.py\n+++ b/src/_pytest/compat.py\n@@ -68,7 +68,12 @@\n     if any(mock_modules):\n         sentinels = [m.DEFAULT for m in mock_modules if m is not None]\n         return len(\n-            [p for p in patchings if not p.attribute_name and p.new in sentinels]\n+            [\n+                p\n+                for p in patchings\n+                if not p.attribute_name\n+                and any(p.new is s for s in sentinels)\n+            ]\n         )\n     return len(patchings)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5631",
+     "model_patch": "--- a/src/_pytest/compat.py\n+++ b/src/_pytest/compat.py\n@@ -66,9 +66,14 @@\n         return 0\n     mock_modules = [sys.modules.get(\"mock\"), sys.modules.get(\"unittest.mock\")]\n     if any(mock_modules):\n-        sentinels = [m.DEFAULT for m in mock_modules if m is not None]\n+        sentinels = tuple(m.DEFAULT for m in mock_modules if m is not None)\n         return len(\n-            [p for p in patchings if not p.attribute_name and p.new in sentinels]\n+            [\n+                p\n+                for p in patchings\n+                if not p.attribute_name\n+                and any(p.new is sentinel for sentinel in sentinels)\n+            ]\n         )\n     return len(patchings)\n \n",
+     "memory_source": "pytest-dev__pytest-5262"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5787",
+     "model_patch": "",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5787",
+     "model_patch": "--- a/src/_pytest/reports.py\n+++ b/src/_pytest/reports.py\n@@ -164,6 +164,10 @@\n         def disassembled_report(rep):\n             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()\n             reprcrash = rep.longrepr.reprcrash.__dict__.copy()\n+            chain = [\n+                (_cause, _group, disassembled_report(_r))\n+                for _cause, _group, _r in rep.longrepr.chain\n+            ] if rep.longrepr.chain else None\n \n             new_entries = []\n             for entry in reprtraceback[\"reprentries\"]:\n@@ -182,6 +186,7 @@\n                 \"reprcrash\": reprcrash,\n                 \"reprtraceback\": reprtraceback,\n                 \"sections\": rep.longrepr.sections,\n+                \"chain\": chain,\n             }\n \n         d = self.__dict__.copy()\n@@ -219,6 +224,7 @@\n \n                 reprtraceback = reportdict[\"longrepr\"][\"reprtraceback\"]\n                 reprcrash = reportdict[\"longrepr\"][\"reprcrash\"]\n+                chain = reportdict[\"longrepr\"].get(\"chain\")\n \n                 unserialized_entries = []\n                 reprentry = None\n@@ -250,9 +256,15 @@\n                     unserialized_entries.append(reprentry)\n                 reprtraceback[\"reprentries\"] = unserialized_entries\n \n+                unserialized_chain = [\n+                    (_cause, _group, cls._from_json({\"longrepr\": _r})[\"longrepr\"])\n+                    for _cause, _group, _r in chain\n+                ] if chain else None\n+\n                 exception_info = ReprExceptionInfo(\n                     reprtraceback=ReprTraceback(**reprtraceback),\n                     reprcrash=ReprFileLocation(**reprcrash),\n+                    chain=unserialized_chain,\n                 )\n \n                 for section in reportdict[\"longrepr\"][\"sections\"]:\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5809",
+     "model_patch": "--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -79,7 +79,7 @@\n \n     params = {\n         \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n+        \"lexer\": \"text\",\n         \"expiry\": \"1week\",\n     }\n     url = \"https://bpaste.net\"\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5809",
+     "model_patch": "--- a/src/_pytest/pastebin.py\n+++ b/src/_pytest/pastebin.py\n@@ -79,7 +79,7 @@\n \n     params = {\n         \"code\": contents,\n-        \"lexer\": \"python3\" if sys.version_info[0] >= 3 else \"python\",\n+        \"lexer\": \"text\",\n         \"expiry\": \"1week\",\n     }\n     url = \"https://bpaste.net\"\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-5840",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -343,4 +343,4 @@\n \n     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this\n     natively with ``resolve()``.\"\"\"\n-    return type(path)(normcase(str(path.realpath())))\n+    return type(path)(str(path.realpath()))\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-5840",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -343,4 +343,4 @@\n \n     This is needed only for ``py.path.local``; ``pathlib.Path`` handles this\n     natively with ``resolve()``.\"\"\"\n-    return type(path)(normcase(str(path.realpath())))\n+    return type(path)(str(path.realpath()))\n",
+     "memory_source": "pytest-dev__pytest-5809"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-6197",
+     "model_patch": "--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -178,7 +178,7 @@\n     if ext == \".py\":\n         if not parent.session.isinitpath(path):\n             if not path_matches_patterns(\n-                path, parent.config.getini(\"python_files\") + [\"__init__.py\"]\n+                path, parent.config.getini(\"python_files\")\n             ):\n                 return\n         ihook = parent.session.gethookproxy(path)\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-6197",
+     "model_patch": "--- a/src/_pytest/python.py\n+++ b/src/_pytest/python.py\n@@ -178,7 +178,7 @@\n     if ext == \".py\":\n         if not parent.session.isinitpath(path):\n             if not path_matches_patterns(\n-                path, parent.config.getini(\"python_files\") + [\"__init__.py\"]\n+                path, parent.config.getini(\"python_files\")\n             ):\n                 return\n         ihook = parent.session.gethookproxy(path)\n",
+     "memory_source": "pytest-dev__pytest-5840"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-6202",
+     "model_patch": "",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-6202",
+     "model_patch": "",
+     "memory_source": "pytest-dev__pytest-5809"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7205",
+     "model_patch": "--- a/src/_pytest/setuponly.py\n+++ b/src/_pytest/setuponly.py\n@@ -66,7 +66,7 @@\n             tw.write(\" (fixtures used: {})\".format(\", \".join(deps)))\n \n     if hasattr(fixturedef, \"cached_param\"):\n-        tw.write(\"[{}]\".format(fixturedef.cached_param))\n+        tw.write(\"[{}]\".format(saferepr(fixturedef.cached_param)))\n \n     tw.flush()\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7205",
+     "model_patch": "--- a/src/_pytest/setuponly.py\n+++ b/src/_pytest/setuponly.py\n@@ -66,7 +66,7 @@\n             tw.write(\" (fixtures used: {})\".format(\", \".join(deps)))\n \n     if hasattr(fixturedef, \"cached_param\"):\n-        tw.write(\"[{}]\".format(fixturedef.cached_param))\n+        tw.write(\"[{}]\".format(saferepr(fixturedef.cached_param)))\n \n     tw.flush()\n \n",
+     "memory_source": "pytest-dev__pytest-5262"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7236",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -220,7 +220,9 @@\n             # arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed\n-            if self.config.getoption(\"usepdb\"):\n+            if self.config.getoption(\"usepdb\") and not getattr(\n+                self.obj, \"__unittest_skip__\", False\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7236",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -220,7 +220,9 @@\n             # arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed\n-            if self.config.getoption(\"usepdb\"):\n+            if self.config.getoption(\"usepdb\") and not getattr(\n+                self.obj, \"__unittest_skip__\", False\n+            ):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": "pytest-dev__pytest-6197"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7324",
+     "model_patch": "--- a/src/_pytest/mark/expression.py\n+++ b/src/_pytest/mark/expression.py\n@@ -161,6 +161,12 @@\n         return ret\n     ident = s.accept(TokenType.IDENT)\n     if ident:\n+        if ident.value == \"True\":\n+            return ast.NameConstant(True)\n+        elif ident.value == \"False\":\n+            return ast.NameConstant(False)\n+        elif ident.value == \"None\":\n+            return ast.NameConstant(None)\n         return ast.Name(ident.value, ast.Load())\n     s.reject((TokenType.NOT, TokenType.LPAREN, TokenType.IDENT))\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7324",
+     "model_patch": "--- a/src/_pytest/mark/expression.py\n+++ b/src/_pytest/mark/expression.py\n@@ -161,6 +161,12 @@\n         return ret\n     ident = s.accept(TokenType.IDENT)\n     if ident:\n+        if ident.value == \"True\":\n+            return ast.NameConstant(True)\n+        elif ident.value == \"False\":\n+            return ast.NameConstant(False)\n+        elif ident.value == \"None\":\n+            return ast.NameConstant(None)\n         return ast.Name(ident.value, ast.Load())\n     s.reject((TokenType.NOT, TokenType.LPAREN, TokenType.IDENT))\n \n",
+     "memory_source": "pytest-dev__pytest-6202"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7432",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -270,7 +270,7 @@\n         else:\n             rep.longrepr = \"Unexpected success\"\n         rep.outcome = \"failed\"\n-    elif item.config.option.runxfail:\n+    elif item.config.option.runxfail and not rep.skipped:\n         pass  # don't interfere\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7432",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -270,8 +270,6 @@\n         else:\n             rep.longrepr = \"Unexpected success\"\n         rep.outcome = \"failed\"\n-    elif item.config.option.runxfail:\n-        pass  # don't interfere\n     elif call.excinfo and isinstance(call.excinfo.value, xfail.Exception):\n         assert call.excinfo.value.msg is not None\n         rep.wasxfail = \"reason: \" + call.excinfo.value.msg\n",
+     "memory_source": "pytest-dev__pytest-6202"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7490",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -262,6 +262,8 @@\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if xfailed is None:\n+        xfailed = evaluate_xfail_marks(item)\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7490",
+     "model_patch": "--- a/src/_pytest/skipping.py\n+++ b/src/_pytest/skipping.py\n@@ -262,6 +262,8 @@\n     outcome = yield\n     rep = outcome.get_result()\n     xfailed = item._store.get(xfailed_key, None)\n+    if xfailed is None:\n+        xfailed = evaluate_xfail_marks(item)\n     # unittest special case, see setting of unexpectedsuccess_key\n     if unexpectedsuccess_key in item._store and rep.when == \"call\":\n         reason = item._store[unexpectedsuccess_key]\n",
+     "memory_source": "pytest-dev__pytest-6197"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7521",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -389,6 +389,7 @@\n                 encoding=\"utf-8\",\n                 errors=\"replace\",\n                 write_through=True,\n+                newline=\"\",\n             )\n             if targetfd in patchsysdict:\n                 self.syscapture = SysCapture(targetfd, self.tmpfile)\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7521",
+     "model_patch": "--- a/src/_pytest/capture.py\n+++ b/src/_pytest/capture.py\n@@ -388,6 +388,7 @@\n                 TemporaryFile(buffering=0),  # type: ignore[arg-type]\n                 encoding=\"utf-8\",\n                 errors=\"replace\",\n+                newline=\"\",\n                 write_through=True,\n             )\n             if targetfd in patchsysdict:\n",
+     "memory_source": "pytest-dev__pytest-7490"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7571",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -471,8 +471,8 @@\n     * caplog.clear()         -> clear captured records and formatted log output string\n     \"\"\"\n     result = LogCaptureFixture(request.node)\n+    request.addfinalizer(result._finalize)\n     yield result\n-    result._finalize()\n \n \n def get_log_level_for_setting(config: Config, *setting_names: str) -> Optional[int]:\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7571",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -471,8 +471,10 @@\n     * caplog.clear()         -> clear captured records and formatted log output string\n     \"\"\"\n     result = LogCaptureFixture(request.node)\n-    yield result\n-    result._finalize()\n+    try:\n+        yield result\n+    finally:\n+        result._finalize()\n \n \n def get_log_level_for_setting(config: Config, *setting_names: str) -> Optional[int]:\n",
+     "memory_source": "pytest-dev__pytest-7521"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-7982",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -558,7 +558,7 @@\n     entries = sorted(os.scandir(path), key=lambda entry: entry.name)\n     yield from entries\n     for entry in entries:\n-        if entry.is_dir(follow_symlinks=False) and recurse(entry):\n+        if entry.is_dir() and recurse(entry):\n             yield from visit(entry.path, recurse)\n \n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-7982",
+     "model_patch": "--- a/src/_pytest/pathlib.py\n+++ b/src/_pytest/pathlib.py\n@@ -558,7 +558,7 @@\n     entries = sorted(os.scandir(path), key=lambda entry: entry.name)\n     yield from entries\n     for entry in entries:\n-        if entry.is_dir(follow_symlinks=False) and recurse(entry):\n+        if entry.is_dir() and recurse(entry):\n             yield from visit(entry.path, recurse)\n \n \n",
+     "memory_source": "pytest-dev__pytest-7521"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-8399",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -104,6 +104,7 @@\n             \"doClassCleanups\",\n             scope=\"class\",\n             pass_self=False,\n+            name=\"_unittest_setUpClass_fixture\",\n         )\n         if class_fixture:\n             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-8399",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -104,6 +104,7 @@\n             \"doClassCleanups\",\n             scope=\"class\",\n             pass_self=False,\n+            fixture_name=\"_%s_setUpClass\" % cls.__name__,\n         )\n         if class_fixture:\n             cls.__pytest_class_setup = class_fixture  # type: ignore[attr-defined]\n",
+     "memory_source": "pytest-dev__pytest-5631"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10051",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -441,6 +441,8 @@\n     def clear(self) -> None:\n         \"\"\"Reset the list of log records and the captured log text.\"\"\"\n         self.handler.reset()\n+        for lst in self._item.stash.get(caplog_records_key, {}).values():\n+            lst.clear()\n \n     def set_level(self, level: Union[int, str], logger: Optional[str] = None) -> None:\n         \"\"\"Set the level of a logger for the duration of a test.\n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10051",
+     "model_patch": "--- a/src/_pytest/logging.py\n+++ b/src/_pytest/logging.py\n@@ -396,6 +396,11 @@\n \n         .. versionadded:: 3.4\n         \"\"\"\n+        if when == self._item.session.stash.get(caplog_records_key, {}).get(\"when\") or True:\n+            # If it's the current phase, return self.records so it stays in sync when cleared\n+            records_dict = self._item.stash[caplog_records_key]\n+            if records_dict.get(when) is self.records:\n+                return self.records\n         return self._item.stash[caplog_records_key].get(when, [])\n \n     @property\n",
+     "memory_source": "pytest-dev__pytest-7571"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10081",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,7 @@\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj) and not _is_skipped(self.parent.obj):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10081",
+     "model_patch": "--- a/src/_pytest/unittest.py\n+++ b/src/_pytest/unittest.py\n@@ -316,7 +316,7 @@\n             # Arguably we could always postpone tearDown(), but this changes the moment where the\n             # TestCase instance interacts with the results object, so better to only do it\n             # when absolutely needed.\n-            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj):\n+            if self.config.getoption(\"usepdb\") and not _is_skipped(self.obj) and not _is_skipped(self._testcase):\n                 self._explicit_tearDown = self._testcase.tearDown\n                 setattr(self._testcase, \"tearDown\", lambda *args: None)\n \n",
+     "memory_source": "pytest-dev__pytest-7236"
+    },
+    {
+     "condition": "No Memory",
+     "instance_id": "pytest-dev__pytest-10356",
+     "model_patch": "--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -357,9 +357,12 @@\n \n def get_unpacked_marks(obj: object) -> Iterable[Mark]:\n     \"\"\"Obtain the unpacked marks that are stored on an object.\"\"\"\n-    mark_list = getattr(obj, \"pytestmark\", [])\n-    if not isinstance(mark_list, list):\n-        mark_list = [mark_list]\n+    mark_list = []\n+    for basecls in getattr(obj, \"__mro__\", (obj,)):\n+        local_marks = getattr(basecls, \"pytestmark\", [])\n+        if not isinstance(local_marks, list):\n+            local_marks = [local_marks]\n+        mark_list.extend(local_marks)\n     return normalize_mark_list(mark_list)\n \n \n",
+     "memory_source": null
+    },
+    {
+     "condition": "ReasoningBank",
+     "instance_id": "pytest-dev__pytest-10356",
+     "model_patch": "--- a/src/_pytest/mark/structures.py\n+++ b/src/_pytest/mark/structures.py\n@@ -357,9 +357,12 @@\n \n def get_unpacked_marks(obj: object) -> Iterable[Mark]:\n     \"\"\"Obtain the unpacked marks that are stored on an object.\"\"\"\n-    mark_list = getattr(obj, \"pytestmark\", [])\n-    if not isinstance(mark_list, list):\n-        mark_list = [mark_list]\n+    mark_list = []\n+    for basecls in getattr(obj, \"__mro__\", [obj]):\n+        base_mark_list = getattr(basecls, \"pytestmark\", [])\n+        if not isinstance(base_mark_list, list):\n+            base_mark_list = [base_mark_list]\n+        mark_list.extend(base_mark_list)\n     return normalize_mark_list(mark_list)\n \n \n",
+     "memory_source": "pytest-dev__pytest-7982"
+    }
+   ],
+   "done": [
+    "pytest-dev__pytest-5262",
+    "pytest-dev__pytest-5631",
+    "pytest-dev__pytest-5787",
+    "pytest-dev__pytest-5809",
+    "pytest-dev__pytest-5840",
+    "pytest-dev__pytest-6197",
+    "pytest-dev__pytest-6202",
+    "pytest-dev__pytest-7205",
+    "pytest-dev__pytest-7236",
+    "pytest-dev__pytest-7324",
+    "pytest-dev__pytest-7432",
+    "pytest-dev__pytest-7490",
+    "pytest-dev__pytest-7521",
+    "pytest-dev__pytest-7571",
+    "pytest-dev__pytest-7982",
+    "pytest-dev__pytest-8399",
+    "pytest-dev__pytest-10051",
+    "pytest-dev__pytest-10081",
+    "pytest-dev__pytest-10356"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# For the scripts, tested with Python 3.13. The notebooks install their own packages in Colab.
+huggingface_hub
+matplotlib==3.11.2
+numpy==2.6.0
+pandas==3.1.2
+scikit-learn==1.10.0
+swebench==5.0.2

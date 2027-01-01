@@ -1,0 +1,6 @@
+run,attempts,no_memory,reasoningbank,no_memory_pct,reasoningbank_pct
+"Trial 1, pytest",19,7,7,36.8,36.8
+"Trial 2, pytest",19,7,7,36.8,36.8
+"Trial 3, pytest",19,8,7,42.1,36.8
+Three trials together,57,22,21,38.6,36.8
+Other projects,17,5,5,29.4,29.4
