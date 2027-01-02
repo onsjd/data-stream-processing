@@ -1,13 +1,15 @@
-# ReasoningBank: paper reproduction and learned memory filter
+# ReasoningBank: Paper Reproduction and Memory Extensions
 
 Course project, track 1 (paper reproduction and extension).
 
 An AI agent normally starts every task from zero. [ReasoningBank](https://arxiv.org/abs/2509.25140) gives it a memory: after each task, the agent judges its own attempt, writes a few short lessons, and reuses the most similar lesson on the next task.
 
-This repository asks two questions:
+This repository asks three questions:
 
 1. **Reproduction (notebook 1).** Does this memory help on real software issues, as the paper reports?
 2. **Extension (notebook 2).** Can the agent learn when to use a memory and when to ignore it?
+3. **Extension 02 — Exact Memory Deduplication.** Can memory storage be reduced without degrading
+   ReasoningBank performance?
 
 ## Main results
 
@@ -30,6 +32,56 @@ This repository asks two questions:
 | Learned filter, similarity, age and source verdict | 13.9% | 5/34 |
 
 These samples are small. They neither confirm nor contradict the paper. The last section lists the differences from the original setup.
+### Extension 02 — Exact Memory Deduplication
+
+This extension addresses redundant memory accumulation in
+ReasoningBank through exact, lossless memory deduplication.
+
+The proposed method stores identical memory payloads only
+once while preserving experience provenance, memory
+references, and independent retrieval histories.
+
+#### Memory storage optimization
+
+Experiments were conducted on five reconstructed Mind2Web
+memory banks using recorded responses from Qwen 2.5 7B
+Instruct.
+
+| Metric | Original | Exact Deduplication | Reduction |
+|---|---:|---:|---:|
+| Stored memory payloads | 74 | 46 | 37.84% |
+| Available memory occurrences | 74 | 74 | 0% |
+| Stored experiences | 64 | 64 | 0% |
+| Payload size | 37.98 KiB | 23.23 KiB | 38.84% |
+| Total storage size | 50.23 KiB | 37.46 KiB | 25.42% |
+
+#### Performance preservation
+
+| Metric | ReasoningBank | + Exact Deduplication |
+|---|---:|---:|
+| Element Accuracy | 18.06% | 18.06% |
+| Action F1 | 34.72% | 34.72% |
+| Step Success Rate | 18.06% | 18.06% |
+| Task Success Rate | 0.00% | 0.00% |
+
+All 410 recorded model request signatures were verified.
+Aggregate and individual task-level performance scores
+remained unchanged during deterministic replay.
+
+The results demonstrate a 25.42% reduction in total
+serialized memory storage without observed performance
+degradation under the evaluated configuration.
+
+#### Limitations
+
+- Evaluation uses deterministic replay rather than
+  independent model inference.
+- The storage reduction is observed across five independent
+  memory banks sharing physical payload storage.
+- No exact duplicates were detected within individual banks.
+- Reference metadata may increase storage requirements when
+  redundancy is low or absent.
+
 
 ## Repository structure
 
@@ -37,6 +89,7 @@ These samples are small. They neither confirm nor contradict the paper. The last
 notebooks/
   01_ReasoningBank_Paper_Reproduction.ipynb   paper results, SWE-Bench runs, comparison
   02_ReasoningBank_Extension.ipynb            Mind2Web data, memory code, learned filter (test A)
+  02_01_ReasoningBank_Exact_Deduplication_Notebook1.ipynb      Exact deduplication, storage analysis and performance replay
 scripts/
   reproduce_results.py       rebuilds the tables and figures from the saved runs
   analysis.py                confidence intervals and detailed figures
@@ -45,6 +98,8 @@ scripts/
 results/
   swebench/                  generated patches and scores per task
   mind2web/                  test A results, learning examples and raw model answers
+    mind2web_reasoningbank.json    Original individual memory bank
+    mind2web_all_banks.json       Five reconstructed memory banks
   webarena_public_rerun/     public WebArena logs by a third party, not our runs
 figures/                     figures made by the two scripts below
 requirements.txt
@@ -107,6 +162,22 @@ No API key is needed for this test.
 ### 4. Generate new SWE-Bench patches
 
 Add a `GEMINI_API_KEY` secret in Colab. In section 6.1 of notebook 1, run the pilot cell, which defines the functions. Then set `SWE_RUN_TRIALS = True` or `SWE_RUN_WIDE = True` in the next cells and run them. Gemini's answers can change between runs, so new patches can give slightly different scores.
+
+### 5. Evaluate Extension 02 — Exact Memory Deduplication
+
+1. Open
+   [the exact deduplication notebook](notebooks/02_01_ReasoningBank_Exact_Deduplication_Notebook1.ipynb)
+   in Google Colab.
+2. Run the cells in order to load the recorded memory banks
+   and evaluate storage reduction.
+3. Run the performance preservation section to reconstruct
+   the original Mind2Web task stream and replay the recorded
+   Qwen model responses.
+
+The experiment requires no new LLM requests, API key,
+or GPU. Parsing the original Mind2Web dataset may take
+several minutes.
+
 
 ## Datasets
 
