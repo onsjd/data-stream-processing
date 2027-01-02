@@ -1,0 +1,948 @@
+[
+  {
+    "task_id": "97219f72-ed3f-41f9-8b15-f8e1ce10b925",
+    "query": "Browse hot deals near zip code 10019.",
+    "status": "failure",
+    "position": 0,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure actions align with the task at hand.",
+        "content": "When navigating a website, it's crucial to perform actions that are aligned with the intended task. In this case, the task is to browse hot deals near a specific zip code (10019). The first action correctly clicks on the 'Hot Deals' menu item. However, the second action involves entering a zip code into the 'Find Nearby KOAs' input field. This action is incorrect because the user should click on t"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "1a13b675-36a8-4b42-b246-db49797e5d2b",
+    "query": "Add a set of queen-sized bed sheets with at least a 4-star rating to the cart.",
+    "status": "failure",
+    "position": 1,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, especially when performing tasks like adding products to a shopping cart, it is essential to follow a logical sequence of actions that al",
+        "content": "1. **Clear Input Fields Before Entering Search Terms**: Ensure that any pre-populated fields are cleared before entering your search terms. This prevents confusion and ensures that the search results are relevant to your query.\n2. **Perform Search Actions First**: Before interacting with product listings or adding items to the cart, perform a search if required. This helps in narrowing down the op"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "3c10b271-ae24-4289-9504-e36ab8565243",
+    "query": "Find a list of Tours that contain visits to the Louvre rated 5 stars",
+    "status": "failure",
+    "position": 2,
+    "memory_items": [
+      {
+        "title": "Avoiding Omissions in Search Queries",
+        "description": "Ensure all parts of the search criteria are included in the query to avoid missing relevant results.",
+        "content": "In the given scenario, the user intended to find tours involving visits to the Louvre with a 5-star rating. However, the search was incomplete, omitting the '5 stars' criterion. This led to an incorrect action, as the placeholder button likely does not lead to a search result with the specified criteria. To avoid such mistakes, always ensure all required parameters are included in the search query"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "3c76cc80-ddcb-48ed-941d-74cffecfc33f",
+    "query": "Download the e-receipt with the last name Smith and confirmation number X123456989.",
+    "status": "failure",
+    "position": 3,
+    "memory_items": [
+      {
+        "title": "Avoiding Contradictions and Omissions",
+        "description": "Ensure each action aligns with the task's goal without contradictions.",
+        "content": "When downloading an e-receipt, select the appropriate fields for the required information (e.g., last name) rather than unrelated options like 'Number Of Coupon'."
+      },
+      {
+        "title": "Maintaining Coherence in Sequence",
+        "description": "Sequence actions logically to cover all necessary steps without null operations.",
+        "content": "Each step should logically follow from the previous one, ensuring no steps are skipped or irrelevant selections made. For example, after entering the last name, proceed to enter the confirmation number."
+      },
+      {
+        "title": "Avoiding Misalignments",
+        "description": "Match the selected fields with the task requirements to avoid misalignment.",
+        "content": "Select fields that correspond to the task requirements, such as entering 'Smith' in the 'Last Name' field and then providing the confirmation number in its designated field."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "73782df1-0d1a-4ffb-a718-60110e25a3f3",
+    "query": "Find the most popular movies and showcase those with the highest IMDb ratings.",
+    "status": "failure",
+    "position": 4,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "When navigating through a website, it's crucial to ensure that each action leads to the intended result. In this case, clicking on 'Top 250 Movies' should be followed by retrieving",
+        "content": "To avoid clear mistakes, always check if the action you performed (e.g., clicking on a menu item) has led to the expected outcome. If not, identify the gap between the action and its intended result, such as not loading the movie list after clicking. This helps in understanding what went wrong and how to correct it."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "79d9203e-dc14-430c-81e2-ac6bcf002a07",
+    "query": "View all of the Most Popular TV on RT.",
+    "status": "failure",
+    "position": 5,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all actions are fully executed and that no steps are omitted.",
+        "content": "When attempting to view all of the Most Popular TV shows on Rotten Tomatoes, make sure to click on the 'View all' link without leaving any step incomplete. This ensures that you access the complete list of popular shows."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "38fb3573-356d-4750-a2b8-1df305d88431",
+    "query": "Find thrill rides in Six Flags Great America, Chicago, IL.",
+    "status": "failure",
+    "position": 6,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each action taken is directed towards the intended goal without errors.",
+        "content": "To avoid clear mistakes in navigating a website, it is essential to ensure that each action aligns with the desired outcome. For instance, when attempting to find thrill rides at Six Flags Great America, one should directly click on the link or button that leads to the rides section rather than clicking on unrelated elements or using incorrect nodes. This involves carefully identifying the correct"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "0435ac39-8a76-42db-b504-31ec210f6f66",
+    "query": "Find the team schedule of the Brooklyn Nets",
+    "status": "failure",
+    "position": 7,
+    "memory_items": [
+      {
+        "title": "Avoiding Repeated Node Clicks Without Progress",
+        "description": "Ensure that each click on a node leads to a new piece of information or a different section of the website.",
+        "content": "When attempting to navigate to the team schedule of the Brooklyn Nets on ESPN, avoid repeatedly clicking on the same node (e.g., 'Brooklyn Nets'). Each click should progress the user towards the desired information, such as by moving from the main team page to the schedule page."
+      },
+      {
+        "title": "Use Evidence from Navigation",
+        "description": "Use the evidence provided by the website's structure and navigation to guide your actions.",
+        "content": "Instead of blindly clicking on the same node, use the evidence from the website’s structure to find the correct path to the team schedule. Look for nodes that clearly indicate they lead to the schedule, such as those labeled 'Schedule' or 'Games.'"
+      },
+      {
+        "title": "Avoid Clear Omissions",
+        "description": "Identify and avoid actions that do not lead to the intended outcome.",
+        "content": "Recognize when repeated clicks on the same node are not advancing the navigation towards the team schedule. If clicking the 'Brooklyn Nets' link does not lead to the schedule, consider other navigation options, such as using the search function or exploring the menu bar for a direct link to the schedule."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "9334211a-8ae8-43fc-9581-a0427950e82f",
+    "query": "show the Life Vests priced between $100 and $200.",
+    "status": "failure",
+    "position": 8,
+    "memory_items": [
+      {
+        "title": "Avoiding Omissions in Web Navigation",
+        "description": "Ensure all specified criteria are met when setting up filters on a website.",
+        "content": "When attempting to filter products by a specific price range, such as Life Vests priced between $100 and $200 on Cabela's, it is crucial to complete all steps necessary to fully define the criteria. In this case, after setting the start price to $100, the next step should be to set the end price to $200 to properly establish the range. Failing to do so results in an incomplete request, leading to "
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "34c474ef-389c-421d-acbf-de5531437083",
+    "query": "Look for hair salon coupons in San Diego.",
+    "status": "failure",
+    "position": 9,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, especially when searching for information online, it is essential to ensure that all necessary steps are completed. This includes clickin",
+        "content": "In the given scenario, the user repeatedly typed 'hair salon coupons in San Diego' into the search field but did not proceed to click the search button or navigate to the results page. To avoid such mistakes, users should focus on completing each step of the process, such as clicking the search button after entering their query. Additionally, they should verify that they have reached the correct p"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "5099fc8a-f0cd-488e-b7ab-5858a0c672e0",
+    "query": "Sign up for a REI Co-Op membership.",
+    "status": "failure",
+    "position": 10,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each step in the process aligns with the intended goal.",
+        "content": "When attempting to sign up for a REI Co-Op membership, it's important to carefully follow the on-screen instructions and avoid clicking on elements that do not lead to the next step in the registration process. For example, clicking a 'Search' button when you should be proceeding with the membership sign-up could lead to missing critical steps and ultimately failing to complete the task."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "afcc3ff5-c043-4787-8608-cb21dab9dc42",
+    "query": "Locate a store in New York 10007 and view store timings.",
+    "status": "failure",
+    "position": 11,
+    "memory_items": [
+      {
+        "title": "Selecting Correct Location",
+        "description": "Ensure all necessary location details are selected correctly.",
+        "content": "The user must select the correct city and postal code for accurate results. After selecting the country as United States, the user should select 'New York' followed by '10007'."
+      },
+      {
+        "title": "Navigating to Store Timings",
+        "description": "Properly follow through to view store-specific information.",
+        "content": "After finding the correct store location, the user should click on the store name or relevant link to access store timings and other details."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "e4bb7e5b-6ca2-4f43-96ba-53970d104df2",
+    "query": "Find the schedule for upcoming MLB games for the New York Yankees.",
+    "status": "failure",
+    "position": 12,
+    "memory_items": [
+      {
+        "title": "Avoiding Unrelated Actions",
+        "description": "Ensure that each action taken during web navigation is relevant to the task at hand.",
+        "content": "When attempting to find the schedule for upcoming MLB games for the New York Yankees, it's crucial to focus on selecting options that are directly related to MLB games. Clicking on 'NBA' and 'Scores' are irrelevant to the task and should be avoided."
+      },
+      {
+        "title": "Correct Navigation Path",
+        "description": "Navigate through the website using logical steps that lead to the desired information.",
+        "content": "To correctly find the schedule for upcoming MLB games for the New York Yankees, one should start by clicking on 'MLB' or a similar category, then select 'New York Yankees', and finally look for the 'Schedule' or 'Upcoming Games' section."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "63c65d96-371e-4c2c-87fc-ec96cbc02002",
+    "query": "Show me health-related online classes.",
+    "status": "failure",
+    "position": 13,
+    "memory_items": [
+      {
+        "title": "Avoiding Incomplete Actions",
+        "description": "Ensure all actions in a navigation sequence are complete and valid before proceeding.",
+        "content": "When navigating through a website, it's crucial to ensure each action is fully completed before moving to the next step. For instance, if you click on 'Health', you should verify that the navigation to the corresponding page has been successful before attempting to click on a specific category like 'Hea'. The presence of 'null' in the attempted actions indicates that the second click did not occur"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "7f90a191-9dbe-478a-8ae2-8aa45b790158",
+    "query": "Find more films from the director of Smile.",
+    "status": "failure",
+    "position": 14,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "When navigating through a website, it's crucial to ensure that each action taken is meaningful and leads towards the goal. Here are some ways to avoid clear mistakes during web nav",
+        "content": "1. **Verify Search Results**: After entering a query into a search bar, it's important to check if the results actually contain the relevant information. For example, searching for 'Smile director' should ideally return a list of films directed by the person associated with 'Smile'.\n2. **Follow Through Actions**: Ensure that you follow up on the initial search result to find the desired informatio"
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "1a53fb39-4d08-4722-addd-f04b0025ef81",
+    "query": "Rent \" The Whale \" movie on demand with format \"high definition\".",
+    "status": "failure",
+    "position": 15,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that navigation actions are aligned with the task at hand.",
+        "content": "When attempting to rent a specific movie, such as 'The Whale' in high definition, it is crucial to directly navigate to the relevant section rather than exploring unrelated categories like New Releases, Deals, or Featured content. This helps in avoiding confusion and ensures that the user stays focused on their goal."
+      }
+    ],
+    "bank_id": "Development"
+  },
+  {
+    "task_id": "7db514df-eb2e-4d54-bcab-0d742b0120df",
+    "query": "Check reviews of Dr. Theresa Meotti.",
+    "status": "failure",
+    "position": 0,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are clearly defined and executed.",
+        "content": "When attempting to check reviews for Dr. Theresa Meotti on Zocdoc, make sure to click on the 'Verified Reviews' link to access the relevant page. Avoid null actions or omitted steps by double-checking the intended path and confirming each step before proceeding."
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "4bd16a73-571b-4b86-a3f4-f02e4af451ed",
+    "query": "Find information regarding Hypersomnia.",
+    "status": "failure",
+    "position": 1,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation for Information Retrieval",
+        "description": "When navigating through websites to find specific information, it's crucial to ensure that each action taken is relevant and purposeful towards the goal.",
+        "content": "To avoid clear mistakes, always enter a query before clicking the search button. For example, when looking for information on Hypersomnia, type 'Hypersomnia symptoms and treatments' into the search bar before clicking the search button. Additionally, select filters or sources that are likely to contain the required information. In this case, choosing a filter that includes medical or health-relate"
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "cd4a2de1-a1e2-48e0-a077-9ace6259a7c4",
+    "query": "Show me the latest FDA alerts.",
+    "status": "failure",
+    "position": 2,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "When searching for specific information on a website, it's crucial to use the correct search terms and follow logical steps.",
+        "content": "To avoid mistakes, ensure that you enter relevant and accurate search terms directly into the search bar. In this case, entering 'FDA alerts' is not appropriate because it should be a drug name, condition, or other relevant term that would trigger the correct search results. Additionally, clicking on labels or links without a proper search term may lead to incorrect or irrelevant information. Alwa"
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "ce8dfc6b-3044-4838-a3bd-799b6c403dde",
+    "query": "What are the Symptoms and causes of fever?",
+    "status": "success",
+    "position": 3,
+    "memory_items": [
+      {
+        "title": "Navigating to Relevant Information",
+        "description": "Users can navigate to specific sections of a website that provide detailed information related to their query.",
+        "content": "By clicking on the 'Symptoms and causes - Mayo Clinic' node, users demonstrate an understanding of how to locate and access pertinent information. This action supports the transferability of the decision rule that clicking on relevant links leads to the desired information."
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "0ea84d8f-fb8d-4662-a841-282dea9d148a",
+    "query": "Get help planning your move by finding Loading & Towing tips",
+    "status": "failure",
+    "position": 4,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's crucial to ensure that the actions taken align with the user's goal.",
+        "content": "In this scenario, the user aimed to find loading and towing tips for moving. Instead, they clicked on 'Pack,' which is unrelated to their task. To avoid such mistakes, users should carefully read and understand the options available before clicking. Additionally, websites can help by providing clear and concise labels for actions and ensuring that navigation choices are relevant to the user's inte"
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "1f339e44-d03f-4f47-8c99-f4d769264c0e",
+    "query": "Find out how to schedule a recurring pickup",
+    "status": "failure",
+    "position": 5,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are fully executed and confirmed.",
+        "content": "When attempting to schedule a recurring pickup, users should click on the 'Schedule & Manage Pickups' link and then proceed to select the pickup frequency, enter pickup details, and confirm the schedule. Simply clicking the link without performing these subsequent steps can lead to failure in completing the task."
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "7480540d-0519-440b-b22e-fa7badf55822",
+    "query": "Find the 10 day forecast for zip code 90028.",
+    "status": "failure",
+    "position": 6,
+    "memory_items": [
+      {
+        "title": "Avoiding Redundant Actions",
+        "description": "Ensure each action in the navigation sequence is necessary and directly contributes to achieving the task.",
+        "content": "When attempting to find the 10-day forecast for a specific zip code, it's important to perform each step without unnecessary repetition. In this case, typing the zip code once and then clicking the '10 Day Forecast' button would be sufficient. Repeating the action of entering the zip code can lead to confusion and inefficiency."
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "e786f18b-1efa-4e5a-acd6-517828c8061d",
+    "query": "Learn how to get started with the Military Mentoring Program.",
+    "status": "failure",
+    "position": 7,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each step in the navigation aligns with the intended goal.",
+        "content": "When attempting to navigate to a specific page, such as the Military Mentoring Program on a hiring website, it is crucial to select the most relevant and precise links available. In this case, the user should have chosen the 'Military Mentoring Program' link rather than the more general 'Hiring Process' link. This ensures that the next steps are directly related to the intended task."
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "db6b218c-50de-4455-bf70-8bcda5e9a805",
+    "query": "Look up the current temperature for zip code 10019.",
+    "status": "failure",
+    "position": 8,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each action taken on a website leads to a meaningful operation.",
+        "content": "When interacting with a website, it's crucial to ensure that every action you perform results in a corresponding operation. For example, if you enter a zip code into a search field, you should immediately follow it with a search action to retrieve the desired information. In the case of looking up the current temperature for zip code 10019, typing the zip code alone is insufficient; a search or su"
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "0a060d81-3edf-4fa6-9477-3e21edfcd32a",
+    "query": "Check the requirements for Admission for Bsc Computer Science in the University of London",
+    "status": "failure",
+    "position": 9,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that you are navigating to the correct website before performing any actions.",
+        "content": "When attempting to gather information about admission requirements for the Bachelor of Science in Computer Science degree offered by the University of London, it is crucial to ensure that you are visiting the appropriate website. In this case, the user navigated to coursera.org instead of the University of London’s official website. This mistake could have been avoided by double-checking the URL a"
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "aa065caa-40fc-4479-bdaf-284b1b7033bc",
+    "query": "Check the air quality index (AQI) details for Denver, CO.",
+    "status": "failure",
+    "position": 10,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "When performing web navigation tasks, it's crucial to focus on the specific objectives without getting distracted by unrelated options.",
+        "content": "To avoid clear mistakes, ensure that each action taken is relevant to the task at hand. In this case, the objective was to check the air quality index (AQI) for Denver, CO. The user mistakenly clicked on 'Powered by the IBM Cloud' instead of navigating to the section or feature that displays AQI data. To avoid such errors, users should carefully review the available options and select those that d"
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "97cd7138-5d10-4f95-8305-948044bd9c3a",
+    "query": "Find the page with information about important dates for small business taxes.",
+    "status": "failure",
+    "position": 11,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it is crucial to ensure that the actions taken align with the intended task and objectives.",
+        "content": "In the given scenario, the user mistakenly selected a listbox related to construction forecasts instead of a tax-related option and clicked on a button unrelated to small business taxes. This highlights the importance of focusing on relevant elements and avoiding distractions or irrelevant options."
+      }
+    ],
+    "bank_id": "ReasoningBank"
+  },
+  {
+    "task_id": "7db514df-eb2e-4d54-bcab-0d742b0120df",
+    "query": "Check reviews of Dr. Theresa Meotti.",
+    "status": "failure",
+    "position": 0,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are clearly defined and executed.",
+        "content": "When attempting to check reviews for Dr. Theresa Meotti on Zocdoc, make sure to click on the 'Verified Reviews' link to access the relevant page. Avoid null actions or omitted steps by double-checking the intended path and confirming each step before proceeding."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "4bd16a73-571b-4b86-a3f4-f02e4af451ed",
+    "query": "Find information regarding Hypersomnia.",
+    "status": "failure",
+    "position": 1,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation when searching for information on a specific topic like Hypersomnia, it is essential to ensure that the actions taken are directly related",
+        "content": "The example shows attempting to use a 'Search' button without entering a query, which is ineffective for finding information. Similarly, selecting a source category without initiating a search does not contribute to completing the required action. Effective navigation involves clearly defining the search terms and initiating the search process to retrieve relevant information."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "cd4a2de1-a1e2-48e0-a077-9ace6259a7c4",
+    "query": "Show me the latest FDA alerts.",
+    "status": "failure",
+    "position": 2,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are executed properly and accurately.",
+        "content": "When attempting to show the latest FDA alerts, the user should perform a search by entering a relevant keyword or term into the designated search field. This action should be followed by clicking the 'Search' button or pressing 'Enter' to execute the search. Avoid leaving the search field empty, as this results in no action being taken."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "ce8dfc6b-3044-4838-a3bd-799b6c403dde",
+    "query": "What are the Symptoms and causes of fever?",
+    "status": "failure",
+    "position": 3,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it is essential to ensure that all actions taken align with the intended purpose of the task.",
+        "content": "When attempting to find the symptoms and causes of fever on mayoclinic.org, start by navigating to the main search bar or relevant category pages. Use keywords such as 'fever symptoms' and 'fever causes' to locate the most pertinent information. Follow the logical flow of the website's structure to ensure that each step contributes to the completion of the task."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "0ea84d8f-fb8d-4662-a841-282dea9d148a",
+    "query": "Get help planning your move by finding Loading & Towing tips",
+    "status": "failure",
+    "position": 4,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it is essential to ensure that all intended actions are completed as part of the task.",
+        "content": "When attempting to perform a task on a website, such as getting help with moving by finding Loading & Towing tips, make sure to follow through with all necessary steps. For instance, if clicking a 'Get a Quote' button is part of the process, it should be done in conjunction with other required actions to fulfill the task's objectives."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "1f339e44-d03f-4f47-8c99-f4d769264c0e",
+    "query": "Find out how to schedule a recurring pickup",
+    "status": "failure",
+    "position": 5,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's crucial to ensure that each action taken leads to the intended destination and that the user can find relevant information.",
+        "content": "For instance, when attempting to schedule a recurring pickup through FedEx, clicking on 'See pickup options' should result in a page where the user can find details on scheduling a recurring pickup. If this does not happen, the navigation has failed. It is essential to verify that the link leads to the correct page and that the information needed for the task is available."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "7480540d-0519-440b-b22e-fa7badf55822",
+    "query": "Find the 10 day forecast for zip code 90028.",
+    "status": "failure",
+    "position": 6,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, ensure that each action taken aligns with the task at hand.",
+        "content": "For the given task of finding the 10-day forecast for zip code 90028, the user should focus on actions that pertain to entering and validating the zip code. Clicking on 'Belize | English' is irrelevant to this task since it diverts attention away from the goal of obtaining a weather forecast for the specified US zip code."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "e786f18b-1efa-4e5a-acd6-517828c8061d",
+    "query": "Learn how to get started with the Military Mentoring Program.",
+    "status": "failure",
+    "position": 7,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each step in the navigation aligns with the intended goal.",
+        "content": "When attempting to navigate to a specific page, such as the Military Mentoring Program on a hiring website, it is crucial to select the most relevant and precise links available. In this case, the user should have chosen the 'Military Mentoring Program' link rather than the more general 'Hiring Process' link. This ensures that the next steps are directly related to the intended task."
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "db6b218c-50de-4455-bf70-8bcda5e9a805",
+    "query": "Look up the current temperature for zip code 10019.",
+    "status": "failure",
+    "position": 8,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each action taken on a website leads to a meaningful operation.",
+        "content": "When interacting with a website, it's crucial to ensure that every action you perform results in a corresponding operation. For example, if you enter a zip code into a search field, you should immediately follow it with a search action to retrieve the desired information. In the case of looking up the current temperature for zip code 10019, typing the zip code alone is insufficient; a search or su"
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "0a060d81-3edf-4fa6-9477-3e21edfcd32a",
+    "query": "Check the requirements for Admission for Bsc Computer Science in the University of London",
+    "status": "failure",
+    "position": 9,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that you are navigating to the correct website before performing any actions.",
+        "content": "When attempting to gather information about admission requirements for the Bachelor of Science in Computer Science degree offered by the University of London, it is crucial to ensure that you are visiting the appropriate website. In this case, the user navigated to coursera.org instead of the University of London’s official website. This mistake could have been avoided by double-checking the URL a"
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "aa065caa-40fc-4479-bdaf-284b1b7033bc",
+    "query": "Check the air quality index (AQI) details for Denver, CO.",
+    "status": "failure",
+    "position": 10,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "When performing web navigation tasks, it's crucial to focus on the specific objectives without getting distracted by unrelated options.",
+        "content": "To avoid clear mistakes, ensure that each action taken is relevant to the task at hand. In this case, the objective was to check the air quality index (AQI) for Denver, CO. The user mistakenly clicked on 'Powered by the IBM Cloud' instead of navigating to the section or feature that displays AQI data. To avoid such errors, users should carefully review the available options and select those that d"
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "97cd7138-5d10-4f95-8305-948044bd9c3a",
+    "query": "Find the page with information about important dates for small business taxes.",
+    "status": "failure",
+    "position": 11,
+    "memory_items": [
+      {
+        "title": "Avoiding Ambiguity in Web Navigation",
+        "description": "When navigating through a website, it's crucial to ensure that each step in the process is clearly defined and directly related to the goal. This involves identifying specific elem",
+        "content": "To avoid clear mistakes in web navigation, always start by defining the exact element you intend to interact with. For instance, instead of attempting to click on a generic button like 'tab Small Business Category Small Business Category', you should look for a button with a more descriptive label or one that is associated with the information you are seeking. Additionally, if the button does not "
+      }
+    ],
+    "bank_id": "Gated retrieval"
+  },
+  {
+    "task_id": "7db514df-eb2e-4d54-bcab-0d742b0120df",
+    "query": "Check reviews of Dr. Theresa Meotti.",
+    "status": "failure",
+    "position": 0,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are clearly defined and executed.",
+        "content": "When attempting to check reviews for Dr. Theresa Meotti on Zocdoc, make sure to click on the 'Verified Reviews' link to access the relevant page. Avoid null actions or omitted steps by double-checking the intended path and confirming each step before proceeding."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "4bd16a73-571b-4b86-a3f4-f02e4af451ed",
+    "query": "Find information regarding Hypersomnia.",
+    "status": "failure",
+    "position": 1,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation for Information Retrieval",
+        "description": "When navigating through websites to find specific information, it's crucial to ensure that each action taken is relevant and purposeful towards the goal.",
+        "content": "To avoid clear mistakes, always enter a query before clicking the search button. For example, when looking for information on Hypersomnia, type 'Hypersomnia symptoms and treatments' into the search bar before clicking the search button. Additionally, select filters or sources that are likely to contain the required information. In this case, choosing a filter that includes medical or health-relate"
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "cd4a2de1-a1e2-48e0-a077-9ace6259a7c4",
+    "query": "Show me the latest FDA alerts.",
+    "status": "failure",
+    "position": 2,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "When searching for specific information on a website, it's crucial to use the correct search terms and follow logical steps.",
+        "content": "To avoid mistakes, ensure that you enter relevant and accurate search terms directly into the search bar. In this case, entering 'FDA alerts' is not appropriate because it should be a drug name, condition, or other relevant term that would trigger the correct search results. Additionally, clicking on labels or links without a proper search term may lead to incorrect or irrelevant information. Alwa"
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "ce8dfc6b-3044-4838-a3bd-799b6c403dde",
+    "query": "What are the Symptoms and causes of fever?",
+    "status": "success",
+    "position": 3,
+    "memory_items": [
+      {
+        "title": "Navigating to Relevant Information",
+        "description": "Users can navigate to specific sections of a website that provide detailed information related to their query.",
+        "content": "By clicking on the 'Symptoms and causes - Mayo Clinic' node, users demonstrate an understanding of how to locate and access pertinent information. This action supports the transferability of the decision rule that clicking on relevant links leads to the desired information."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "0ea84d8f-fb8d-4662-a841-282dea9d148a",
+    "query": "Get help planning your move by finding Loading & Towing tips",
+    "status": "failure",
+    "position": 4,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's crucial to ensure that the actions taken align with the user's goal.",
+        "content": "In this scenario, the user aimed to find loading and towing tips for moving. Instead, they clicked on 'Pack,' which is unrelated to their task. To avoid such mistakes, users should carefully read and understand the options available before clicking. Additionally, websites can help by providing clear and concise labels for actions and ensuring that navigation choices are relevant to the user's inte"
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "1f339e44-d03f-4f47-8c99-f4d769264c0e",
+    "query": "Find out how to schedule a recurring pickup",
+    "status": "failure",
+    "position": 5,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are fully executed and confirmed.",
+        "content": "When attempting to schedule a recurring pickup, users should click on the 'Schedule & Manage Pickups' link and then proceed to select the pickup frequency, enter pickup details, and confirm the schedule. Simply clicking the link without performing these subsequent steps can lead to failure in completing the task."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "7480540d-0519-440b-b22e-fa7badf55822",
+    "query": "Find the 10 day forecast for zip code 90028.",
+    "status": "failure",
+    "position": 6,
+    "memory_items": [
+      {
+        "title": "Avoiding Redundant Actions",
+        "description": "Ensure each action in the navigation sequence is necessary and directly contributes to achieving the task.",
+        "content": "When attempting to find the 10-day forecast for a specific zip code, it's important to perform each step without unnecessary repetition. In this case, typing the zip code once and then clicking the '10 Day Forecast' button would be sufficient. Repeating the action of entering the zip code can lead to confusion and inefficiency."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "e786f18b-1efa-4e5a-acd6-517828c8061d",
+    "query": "Learn how to get started with the Military Mentoring Program.",
+    "status": "failure",
+    "position": 7,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each step in the navigation aligns with the intended goal.",
+        "content": "When attempting to navigate to a specific page, such as the Military Mentoring Program on a hiring website, it is crucial to select the most relevant and precise links available. In this case, the user should have chosen the 'Military Mentoring Program' link rather than the more general 'Hiring Process' link. This ensures that the next steps are directly related to the intended task."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "db6b218c-50de-4455-bf70-8bcda5e9a805",
+    "query": "Look up the current temperature for zip code 10019.",
+    "status": "failure",
+    "position": 8,
+    "memory_items": [
+      {
+        "title": "Avoiding Empty Input Fields",
+        "description": "Ensure that all required fields are filled with appropriate data before submitting or clicking on them.",
+        "content": "When performing web navigation, especially for tasks like looking up weather, make sure to provide all necessary details such as the zip code. Leaving fields empty can lead to incorrect or no results. In the case of searching for the current temperature, entering the correct zip code (10019) is crucial."
+      },
+      {
+        "title": "Checking Field Validation",
+        "description": "Verify that the fields you interact with on a website are properly validated.",
+        "content": "Before clicking on any search button or submitting a form, check if the website validates the input fields. For instance, when entering a zip code, ensure that the system checks for its validity (e.g., length, format). If the validation fails, it might indicate that the entered data is incorrect or incomplete."
+      },
+      {
+        "title": "Reviewing Action Completion",
+        "description": "Confirm that your actions on the website have been fully executed and completed.",
+        "content": "After attempting to perform an action on a website, such as clicking a search button, review the page to ensure that the action was successful. In this scenario, if the search for the location text box was left blank, the user should verify that the search did not complete successfully due to the missing zip code. This step helps in avoiding incomplete or incorrect actions."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "0a060d81-3edf-4fa6-9477-3e21edfcd32a",
+    "query": "Check the requirements for Admission for Bsc Computer Science in the University of London",
+    "status": "failure",
+    "position": 9,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "When attempting to navigate to specific sections within a website, it's crucial to ensure that the intended action is accurately performed and registered by the system.",
+        "content": "In this scenario, the user intended to click on 'University of London' to check the admission requirements for BSc Computer Science. However, the attempt to click on both an anchor tag (<a>) and a span element resulted in no clear evidence of successful navigation. This indicates a potential issue with the identification or interaction mechanism used."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "aa065caa-40fc-4479-bdaf-284b1b7033bc",
+    "query": "Check the air quality index (AQI) details for Denver, CO.",
+    "status": "failure",
+    "position": 10,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each action taken on a webpage leads to the intended outcome and that all selected options are accurately reflected in the final results.",
+        "content": "When checking the air quality index (AQI) for Denver, CO, it's crucial to select the city correctly and then navigate to the specific AQI details page. Avoid selecting general statements about air quality without verifying that the AQI data has been retrieved. Always check if the expected data (such as AQI numbers) is displayed after performing actions."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "97cd7138-5d10-4f95-8305-948044bd9c3a",
+    "query": "Find the page with information about important dates for small business taxes.",
+    "status": "failure",
+    "position": 11,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it is crucial to ensure that the actions taken align with the intended task and objectives.",
+        "content": "In the given scenario, the user mistakenly selected a listbox related to construction forecasts instead of a tax-related option and clicked on a button unrelated to small business taxes. This highlights the importance of focusing on relevant elements and avoiding distractions or irrelevant options."
+      }
+    ],
+    "bank_id": "Learned gate (similarity only)"
+  },
+  {
+    "task_id": "7db514df-eb2e-4d54-bcab-0d742b0120df",
+    "query": "Check reviews of Dr. Theresa Meotti.",
+    "status": "failure",
+    "position": 0,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are clearly defined and executed.",
+        "content": "When attempting to check reviews for Dr. Theresa Meotti on Zocdoc, make sure to click on the 'Verified Reviews' link to access the relevant page. Avoid null actions or omitted steps by double-checking the intended path and confirming each step before proceeding."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "4bd16a73-571b-4b86-a3f4-f02e4af451ed",
+    "query": "Find information regarding Hypersomnia.",
+    "status": "failure",
+    "position": 1,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation for Information Retrieval",
+        "description": "When navigating through websites to find specific information, it's crucial to ensure that each action taken is relevant and purposeful towards the goal.",
+        "content": "To avoid clear mistakes, always enter a query before clicking the search button. For example, when looking for information on Hypersomnia, type 'Hypersomnia symptoms and treatments' into the search bar before clicking the search button. Additionally, select filters or sources that are likely to contain the required information. In this case, choosing a filter that includes medical or health-relate"
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "cd4a2de1-a1e2-48e0-a077-9ace6259a7c4",
+    "query": "Show me the latest FDA alerts.",
+    "status": "failure",
+    "position": 2,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "When searching for specific information on a website, it's crucial to use the correct search terms and follow logical steps.",
+        "content": "To avoid mistakes, ensure that you enter relevant and accurate search terms directly into the search bar. In this case, entering 'FDA alerts' is not appropriate because it should be a drug name, condition, or other relevant term that would trigger the correct search results. Additionally, clicking on labels or links without a proper search term may lead to incorrect or irrelevant information. Alwa"
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "ce8dfc6b-3044-4838-a3bd-799b6c403dde",
+    "query": "What are the Symptoms and causes of fever?",
+    "status": "success",
+    "position": 3,
+    "memory_items": [
+      {
+        "title": "Navigating to Relevant Information",
+        "description": "Users can navigate to specific sections of a website that provide detailed information related to their query.",
+        "content": "By clicking on the 'Symptoms and causes - Mayo Clinic' node, users demonstrate an understanding of how to locate and access pertinent information. This action supports the transferability of the decision rule that clicking on relevant links leads to the desired information."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "0ea84d8f-fb8d-4662-a841-282dea9d148a",
+    "query": "Get help planning your move by finding Loading & Towing tips",
+    "status": "failure",
+    "position": 4,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's crucial to ensure that the actions taken align with the user's goal.",
+        "content": "In this scenario, the user aimed to find loading and towing tips for moving. Instead, they clicked on 'Pack,' which is unrelated to their task. To avoid such mistakes, users should carefully read and understand the options available before clicking. Additionally, websites can help by providing clear and concise labels for actions and ensuring that navigation choices are relevant to the user's inte"
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "1f339e44-d03f-4f47-8c99-f4d769264c0e",
+    "query": "Find out how to schedule a recurring pickup",
+    "status": "failure",
+    "position": 5,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it's essential to ensure that all intended actions are fully executed and confirmed.",
+        "content": "When attempting to schedule a recurring pickup, users should click on the 'Schedule & Manage Pickups' link and then proceed to select the pickup frequency, enter pickup details, and confirm the schedule. Simply clicking the link without performing these subsequent steps can lead to failure in completing the task."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "7480540d-0519-440b-b22e-fa7badf55822",
+    "query": "Find the 10 day forecast for zip code 90028.",
+    "status": "failure",
+    "position": 6,
+    "memory_items": [
+      {
+        "title": "Avoiding Redundant Actions",
+        "description": "Ensure each action in the navigation sequence is necessary and directly contributes to achieving the task.",
+        "content": "When attempting to find the 10-day forecast for a specific zip code, it's important to perform each step without unnecessary repetition. In this case, typing the zip code once and then clicking the '10 Day Forecast' button would be sufficient. Repeating the action of entering the zip code can lead to confusion and inefficiency."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "e786f18b-1efa-4e5a-acd6-517828c8061d",
+    "query": "Learn how to get started with the Military Mentoring Program.",
+    "status": "failure",
+    "position": 7,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each step in the navigation aligns with the intended goal.",
+        "content": "When attempting to navigate to a specific page, such as the Military Mentoring Program on a hiring website, it is crucial to select the most relevant and precise links available. In this case, the user should have chosen the 'Military Mentoring Program' link rather than the more general 'Hiring Process' link. This ensures that the next steps are directly related to the intended task."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "db6b218c-50de-4455-bf70-8bcda5e9a805",
+    "query": "Look up the current temperature for zip code 10019.",
+    "status": "failure",
+    "position": 8,
+    "memory_items": [
+      {
+        "title": "Avoiding Empty Input Fields",
+        "description": "Ensure that all required fields are filled with appropriate data before submitting or clicking on them.",
+        "content": "When performing web navigation, especially for tasks like looking up weather, make sure to provide all necessary details such as the zip code. Leaving fields empty can lead to incorrect or no results. In the case of searching for the current temperature, entering the correct zip code (10019) is crucial."
+      },
+      {
+        "title": "Checking Field Validation",
+        "description": "Verify that the fields you interact with on a website are properly validated.",
+        "content": "Before clicking on any search button or submitting a form, check if the website validates the input fields. For instance, when entering a zip code, ensure that the system checks for its validity (e.g., length, format). If the validation fails, it might indicate that the entered data is incorrect or incomplete."
+      },
+      {
+        "title": "Reviewing Action Completion",
+        "description": "Confirm that your actions on the website have been fully executed and completed.",
+        "content": "After attempting to perform an action on a website, such as clicking a search button, review the page to ensure that the action was successful. In this scenario, if the search for the location text box was left blank, the user should verify that the search did not complete successfully due to the missing zip code. This step helps in avoiding incomplete or incorrect actions."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "0a060d81-3edf-4fa6-9477-3e21edfcd32a",
+    "query": "Check the requirements for Admission for Bsc Computer Science in the University of London",
+    "status": "failure",
+    "position": 9,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "When attempting to navigate to specific sections within a website, it's crucial to ensure that the intended action is accurately performed and registered by the system.",
+        "content": "In this scenario, the user intended to click on 'University of London' to check the admission requirements for BSc Computer Science. However, the attempt to click on both an anchor tag (<a>) and a span element resulted in no clear evidence of successful navigation. This indicates a potential issue with the identification or interaction mechanism used."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "aa065caa-40fc-4479-bdaf-284b1b7033bc",
+    "query": "Check the air quality index (AQI) details for Denver, CO.",
+    "status": "failure",
+    "position": 10,
+    "memory_items": [
+      {
+        "title": "Avoiding Mistakes in Web Navigation",
+        "description": "Ensure that each action taken on a webpage leads to the intended outcome and that all selected options are accurately reflected in the final results.",
+        "content": "When checking the air quality index (AQI) for Denver, CO, it's crucial to select the city correctly and then navigate to the specific AQI details page. Avoid selecting general statements about air quality without verifying that the AQI data has been retrieved. Always check if the expected data (such as AQI numbers) is displayed after performing actions."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  },
+  {
+    "task_id": "97cd7138-5d10-4f95-8305-948044bd9c3a",
+    "query": "Find the page with information about important dates for small business taxes.",
+    "status": "failure",
+    "position": 11,
+    "memory_items": [
+      {
+        "title": "Avoiding Clear Mistakes in Web Navigation",
+        "description": "To avoid clear mistakes in web navigation, it is crucial to ensure that the actions taken align with the intended task and objectives.",
+        "content": "In the given scenario, the user mistakenly selected a listbox related to construction forecasts instead of a tax-related option and clicked on a button unrelated to small business taxes. This highlights the importance of focusing on relevant elements and avoiding distractions or irrelevant options."
+      }
+    ],
+    "bank_id": "Learned utility gate"
+  }
+]
